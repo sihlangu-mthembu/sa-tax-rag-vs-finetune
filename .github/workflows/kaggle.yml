@@ -1,0 +1,49 @@
+name: kaggle
+# Runs kaggle/ragcmp on a free Kaggle GPU (2 x T4) and commits its generations to runs/.
+on:
+  workflow_dispatch:
+    inputs:
+      config:
+        description: "JSON written into the kernel's CONFIG = {} line, e.g. {\"limit\": 12}"
+        default: "{}"
+      suffix:
+        description: "optional slug suffix, e.g. smoke"
+        default: ""
+      timeout_minutes:
+        default: "345"
+      attach:
+        description: "true = don't push; wait for the kernel already running under this slug and collect its output"
+        default: "false"
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q -U kaggle six
+      - run: python -u kaggle/run_kernel.py kaggle/ragcmp ${{ inputs.timeout_minutes }}
+        env:
+          KERNEL_CONFIG: ${{ inputs.config }}
+          KERNEL_SUFFIX: ${{ inputs.suffix }}
+          KERNEL_ATTACH: ${{ inputs.attach }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kernel-output-${{ inputs.suffix }}-${{ github.run_id }}
+          path: kernel_output
+          retention-days: 30
+      - name: Keep generations in the repo
+        if: always()
+        run: |
+          D=runs; [ -n "${{ inputs.suffix }}" ] && D=runs/${{ inputs.suffix }}
+          mkdir -p $D/kernel
+          find kernel_output -name "*__*.jsonl" -exec cp {} $D/ \; || true
+          find kernel_output \( -name "contexts.jsonl" -o -name "prompts.json" \) -exec cp {} $D/ \; || true
+          find kernel_output -name "*.log" -exec cp {} $D/kernel/ \; || true
+          git config user.name "sa-tax bot"; git config user.email "actions@users.noreply.github.com"
+          git add runs || true
+          git diff --cached --quiet || { git commit -m "Kernel outputs ${{ inputs.suffix }}"; git pull --rebase --autostash -q; git push; }

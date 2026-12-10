@@ -1,0 +1,66 @@
+name: eval
+# Scores generations: correctness exactly as the first project, plus the audit (hallucination, groundedness,
+# refusals, guessing), then builds the comparison tables. Judge: Gemini (free tier), cached in results/gemini_cache.
+on:
+  workflow_dispatch:
+    inputs:
+      setups:
+        description: "setup numbers to score, in this order (see DESIGN.md)"
+        default: "3 5 6 2 4 1 0"
+      runs_dir:
+        description: "where the new generations are (runs, or runs/smoke for a test)"
+        default: "runs"
+permissions:
+  contents: write
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GEMINI_CACHE: results/gemini_cache
+      UPSTREAM: upstream
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests rank_bm25 numpy kaggle six
+      - name: The first project, pinned
+        run: |
+          git clone -q https://github.com/sihlangu-mthembu/sa-tax-assistant upstream
+          git -C upstream checkout -q 5130292f041309a3d67c0125b8ffcf12f7aaacfb
+          git -C upstream log -1 --oneline
+      - name: Official passages from the first project's Kaggle bundle
+        run: |
+          kaggle datasets download sihlangumthembu/sa-tax-bundle -p /tmp/b --unzip
+          for z in $(find /tmp/b -name "*.zip"); do unzip -q -o "$z" -d "${z%.zip}"; done
+          mkdir -p upstream/corpus
+          f=$(find /tmp/b -name official.jsonl | head -1); cp "$f" upstream/corpus/official.jsonl
+          wc -l upstream/corpus/official.jsonl
+      - name: Reuse the first project's three runs and its judge cache
+        run: |
+          mkdir -p runs results
+          for f in qwen3.5-4b-base__plain qwen3.5-4b-base__tools qwen35-4b-sa-tax-ft__tools; do
+            [ -f runs/$f.jsonl ] || cp upstream/runs/$f.jsonl runs/
+          done
+          [ -d results/gemini_cache ] || cp -r upstream/results/gemini_cache results/
+          sha256sum runs/qwen3.5-4b-base__plain.jsonl runs/qwen3.5-4b-base__tools.jsonl runs/qwen35-4b-sa-tax-ft__tools.jsonl > runs/REUSED.sha256
+          (cd upstream && sha256sum runs/qwen3.5-4b-base__plain.jsonl runs/qwen3.5-4b-base__tools.jsonl runs/qwen35-4b-sa-tax-ft__tools.jsonl) | diff - runs/REUSED.sha256 && echo "reused runs identical to the pinned commit"
+      - name: Smoke test settings
+        if: inputs.runs_dir != 'runs'
+        run: |
+          echo "SUBSET_FROM=${{ inputs.runs_dir }}/contexts.jsonl" >> $GITHUB_ENV
+          echo "RESULTS_DIR=results/smoke" >> $GITHUB_ENV
+      - name: Score
+        run: python -u eval/score.py --runs-dir ${{ inputs.runs_dir }} ${{ inputs.setups }}
+      - name: Compare
+        if: always()
+        run: python -u eval/compare.py --runs-dir ${{ inputs.runs_dir }}
+      - name: Commit results
+        if: always()
+        run: |
+          git config user.name "sa-tax bot"; git config user.email "actions@users.noreply.github.com"
+          git add results runs 2>/dev/null || true
+          git diff --cached --quiet || { git commit -m "Eval: setups ${{ inputs.setups }}"; git pull --rebase --autostash -q; git push; }
