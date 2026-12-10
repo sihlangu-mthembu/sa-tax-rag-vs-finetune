@@ -184,3 +184,30 @@ Every result is reported whichever way it comes out, including setups that fail 
 - RAG without the calculator is not tested.
 - One tax year (2026/27). The knowledge cards and the test set were written by the same project.
 - The judge is a model. Figure checks are done by code; claim labels are spot-checked.
+
+---
+
+## Deviations (added after the design was fixed)
+
+**10 December 2026, after the 12-question smoke test and before any full run.**
+
+1. **Out-of-memory answers.** In the smoke test, all 12 base-model strong-RAG answers and 8 of 12 fine-tuned
+   ones came back empty. The cause: the first project's generation code ran one model copy per 16 GB T4, and when
+   a prompt didn't fit in memory even on its own, it silently returned an empty answer. Strong-RAG prompts are about
+   5,400 tokens.
+
+   The same thing happened in the first project. **111 of 338 answers in its base-model agentic run (setup 2) are
+   empty**: the questions where the model searched most and its prompt grew longest (median 8,000 characters of
+   search results, against 2,000 for answered questions; 73 of the 111 are `apply` questions). The fine-tuned run
+   (setup 5) has none, because it searches less. So the published baseline of 52.7% was held down by a memory
+   failure, not only by the model, and the published 26-point fine-tuning gain is overstated by an unknown amount.
+
+   **Fix:** one model copy split across both T4s, which leaves far more memory for long prompts. Every answer still
+   lost to memory is now counted and logged.
+
+2. **New setup 7:** the base model's agentic run (setup 2) rerun with the memory fix and otherwise identical code
+   (the first project's own loop, `agent.run_batch`). Setup 2 stays in the tables as published. Three comparisons
+   are added: 5 vs 7 (the fine-tuning gain against a fixed baseline), 7 vs 2 (the effect of the fix) and 3 vs 7.
+   The main comparison (3 vs 5) and its rule are unchanged.
+
+3. Setup 5 (fine-tuned, as published) is not rerun: it has no empty answers.

@@ -17,8 +17,12 @@ PAIRS = [(3, 5, "Main: strong RAG (base) vs fine-tuned as published"),
          (3, 2, "Strong RAG vs agentic search, base model"),
          (3, 1, "What strong RAG adds, base model"),
          (5, 4, "What agentic search adds, fine-tuned model"),
-         (4, 1, "What fine-tuning adds with no retrieval")]
-GROUNDED = {2, 3, 5, 6}
+         (4, 1, "What fine-tuning adds with no retrieval"),
+         # added after the smoke test (DESIGN.md, Deviations)
+         (5, 7, "Fine-tuning gain against the memory-fixed baseline"),
+         (7, 2, "Effect of the memory fix on the base model"),
+         (3, 7, "Strong RAG vs agentic search, both memory-fixed")]
+GROUNDED = {2, 3, 5, 6, 7}
 
 
 def load() -> dict:

@@ -37,10 +37,13 @@ SETUPS = [
     (4, "qwen35-4b-sa-tax-ft__calc", "ft", "none", True),
     (5, "qwen35-4b-sa-tax-ft__tools", "ft", "agentic search", False),
     (6, "qwen35-4b-sa-tax-ft__rag", "ft", "strong RAG", True),
+    # added 10 Dec 2026 after the smoke test (DESIGN.md, Deviations): setup 2 rerun with the memory fix
+    (7, "qwen3.5-4b-base__agentic", "base", "agentic search", True),
 ]
 LABEL = {0: "Base, model alone", 1: "Base + calculator", 2: "Base + agentic search + calculator",
          3: "Base + strong RAG + calculator", 4: "Fine-tuned + calculator",
-         5: "Fine-tuned + agentic search + calculator (published)", 6: "Fine-tuned + strong RAG + calculator"}
+         5: "Fine-tuned + agentic search + calculator (published)", 6: "Fine-tuned + strong RAG + calculator",
+         7: "Base + agentic search + calculator (rerun, memory fixed)"}
 BY_NUM = {s[0]: s for s in SETUPS}
 
 # Judges: the same two models as the first project, each question always marked by the same one.

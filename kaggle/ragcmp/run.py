@@ -4,7 +4,10 @@
    cross-encoder (bge-reranker-v2-m3); top 8 kept. Both models later see exactly these passages.
 2. For each (model, mode) in CONFIG["runs"], generate answers to the frozen test set:
    - mode "rag":  passages in the user message, calculator tool only (no search);
-   - mode "calc": no passages, calculator tool only.
+   - mode "calc": no passages, calculator tool only;
+   - mode "agentic": the first project's loop unchanged (model searches with BM25 and calls the calculator).
+Memory: one model copy split across both GPUs (the first project ran one copy per GPU, and long prompts ran out of
+memory and came back as empty answers). Every answer still lost to memory is logged.
 Code, test set, knowledge base and calculator come from the sa-tax-bundle dataset (the first project's bundle).
 Writes /kaggle/working/contexts.jsonl and <tag>__<mode>.jsonl (one generation per question)."""
 CONFIG = {}
@@ -14,13 +17,15 @@ from pathlib import Path
 BASE_MODEL = CONFIG.get("model", "Qwen/Qwen3.5-4B")
 ADAPTER = CONFIG.get("adapter", "EmperiusG/sa-tax-assistant-lora")
 TAGS = {"base": "qwen3.5-4b-base", "ft": "qwen35-4b-sa-tax-ft"}       # same names as the first project's runs
-RUNS = CONFIG.get("runs", [["base", "rag"], ["base", "calc"], ["ft", "rag"], ["ft", "calc"]])
+RUNS = CONFIG.get("runs", [["base", "rag"], ["base", "agentic"], ["base", "calc"], ["ft", "rag"], ["ft", "calc"]])
+SPLIT = CONFIG.get("split", True)      # one copy across both GPUs
 LIMIT = CONFIG.get("limit")
 K, CAND, CHARS = 8, 50, 1200
 DENSE = "BAAI/bge-base-en-v1.5"
 DENSE_QUERY = "Represent this sentence for searching relevant passages: "
 RERANK = "BAAI/bge-reranker-v2-m3"
 OUT = Path("/kaggle/working")
+os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
 T0 = time.time()
 
 
@@ -55,6 +60,8 @@ import numpy as np  # noqa: E402
 import torch  # noqa: E402
 
 tests = [json.loads(l) for l in (B / "eval" / "testset_v1.jsonl").read_text().splitlines() if l.strip()]
+if CONFIG.get("ids"):
+    tests = [t for t in tests if t["id"] in set(CONFIG["ids"])]
 if LIMIT:
     tests = tests[:LIMIT]
 log("bundle", B, "questions", len(tests), "GPUs", torch.cuda.device_count())
@@ -179,7 +186,7 @@ tok.padding_side = "left"
 if tok.pad_token is None:
     tok.pad_token = tok.eos_token
 MAXLEN = 7000
-STATS = {"prompts": 0, "truncated": 0, "longest": 0}
+STATS = {"prompts": 0, "truncated": 0, "longest": 0, "oom_splits": 0, "lost_to_memory": 0, "lost_lengths": []}
 
 
 def render(msgs):
@@ -188,8 +195,9 @@ def render(msgs):
 
 def load(which: str):
     models = []
-    for dev in range(min(2, torch.cuda.device_count())):
-        m = AutoModelForCausalLM.from_pretrained(BASE_MODEL, dtype=torch.float16, device_map={"": dev})
+    places = ["auto"] if SPLIT and torch.cuda.device_count() > 1 else [{"": d} for d in range(min(2, torch.cuda.device_count()))]
+    for place in places:
+        m = AutoModelForCausalLM.from_pretrained(BASE_MODEL, dtype=torch.float16, device_map=place)
         if which == "ft":
             from peft import PeftModel
             m = PeftModel.from_pretrained(m, ADAPTER).merge_and_unload()
@@ -219,7 +227,10 @@ def make_generate(models):
         except torch.OutOfMemoryError:
             torch.cuda.empty_cache()
             if len(convs) == 1:
+                STATS["lost_to_memory"] += 1
+                STATS["lost_lengths"].append(len(tok(render(convs[0]), add_special_tokens=False)["input_ids"]))
                 return [""]
+            STATS["oom_splits"] += 1
             h = len(convs) // 2
             return gen_chunk((mdl, convs[:h], max_new)) + gen_chunk((mdl, convs[h:], max_new))
 
@@ -247,11 +258,14 @@ for which, mode in RUNS:
         models = load(which)
         loaded = which
         log("loaded", which, BASE_MODEL, ADAPTER if which == "ft" else "", "copies", len(models))
-    STATS.update(prompts=0, truncated=0, longest=0)
+    STATS.update(prompts=0, truncated=0, longest=0, oom_splits=0, lost_to_memory=0, lost_lengths=[])
     t1 = time.time()
-    system = SYSTEM_RAG if mode == "rag" else SYSTEM_CALC
-    users = [rag_user(t) if mode == "rag" else t["question"] for t in tests]
-    res = run_batch(system, users, make_generate(models))
+    if mode == "agentic":
+        res = agent.run_batch([t["question"] for t in tests], make_generate(models), search, with_tools=True)
+    else:
+        system = SYSTEM_RAG if mode == "rag" else SYSTEM_CALC
+        users = [rag_user(t) if mode == "rag" else t["question"] for t in tests]
+        res = run_batch(system, users, make_generate(models))
     path = OUT / f"{TAGS[which]}__{mode}.jsonl"
     with path.open("w") as f:
         for t, r in zip(tests, res):
