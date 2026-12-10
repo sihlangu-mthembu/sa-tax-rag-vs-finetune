@@ -186,17 +186,18 @@ tok = AutoTokenizer.from_pretrained(BASE_MODEL)
 tok.padding_side = "left"
 if tok.pad_token is None:
     tok.pad_token = tok.eos_token
-MAXLEN = 7000
+MAXLEN = CONFIG.get("max_prompt_tokens", 16000)   # the first project cut prompts at 7,000 tokens from the end
 STATS = {"prompts": 0, "truncated": 0, "longest": 0, "oom_splits": 0, "lost_to_memory": 0, "lost_lengths": []}
+LOST = set()      # first user message of every conversation lost to memory
 
 
 def render(msgs):
     return tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True, enable_thinking=False)
 
 
-def load(which: str):
+def load(which: str, split: bool = SPLIT):
     models = []
-    places = ["auto"] if SPLIT and torch.cuda.device_count() > 1 else [{"": d} for d in range(min(2, torch.cuda.device_count()))]
+    places = ["auto"] if split and torch.cuda.device_count() > 1 else [{"": d} for d in range(min(2, torch.cuda.device_count()))]
     for place in places:
         m = AutoModelForCausalLM.from_pretrained(BASE_MODEL, dtype=torch.float16, device_map=place)
         if which == "ft":
@@ -225,6 +226,7 @@ def make_generate(models):
         if len(convs) == 1:
             STATS["lost_to_memory"] += 1
             STATS["lost_lengths"].append(len(tok(render(convs[0]), add_special_tokens=False)["input_ids"]))
+            LOST.add(convs[0][1]["content"])
             return [""]
         STATS["oom_splits"] += 1
         h = len(convs) // 2
@@ -284,16 +286,40 @@ for which, mode in RUNS:
         log("loaded", which, BASE_MODEL, ADAPTER if which == "ft" else "", "copies", len(models))
     STATS.update(prompts=0, truncated=0, longest=0, oom_splits=0, lost_to_memory=0, lost_lengths=[], batches=0)
     t1 = time.time()
-    if mode == "agentic":
-        res = agent.run_batch([t["question"] for t in tests], make_generate(models), search, with_tools=True)
-    else:
+    def run_mode(subset, mdls):
+        if mode == "agentic":
+            return agent.run_batch([t["question"] for t in subset], make_generate(mdls), search, with_tools=True)
         system = SYSTEM_RAG if mode == "rag" else SYSTEM_CALC
-        users = [rag_user(t) if mode == "rag" else t["question"] for t in tests]
-        res = run_batch(system, users, make_generate(models))
+        return run_batch(system, [rag_user(t) if mode == "rag" else t["question"] for t in subset], make_generate(mdls))
+
+    LOST.clear()
+    res = run_mode(tests, models)
+    first_user = [t["question"] if mode != "rag" else rag_user(t) for t in tests]
+    lost_idx = [k for k, u in enumerate(first_user) if u in LOST]
+    retried = set()
+    if lost_idx:
+        # Rerun the lost questions from the start on one model copy spread across both GPUs (about twice the room).
+        log(which, mode, "first pass", dict(STATS), "-> rerunning", len(lost_idx), "lost questions on both GPUs")
+        models = None
+        gc.collect()
+        torch.cuda.empty_cache()
+        big = load(which, split=True)
+        STATS.update(prompts=0, truncated=0, longest=0, oom_splits=0, lost_to_memory=0, lost_lengths=[], batches=0)
+        LOST.clear()
+        sub = run_mode([tests[k] for k in lost_idx], [big])
+        for k, r in zip(lost_idx, sub):
+            res[k] = r
+            retried.add(k)
+        big = None
+        gc.collect()
+        torch.cuda.empty_cache()
+        loaded = None              # reload the usual two copies for the next setup
     path = OUT / f"{TAGS[which]}__{mode}.jsonl"
     with path.open("w") as f:
-        for t, r in zip(tests, res):
+        for k, (t, r) in enumerate(zip(tests, res)):
             row = {"id": t["id"], "answer": r["answer"], "tool_calls": r["tool_calls"]}
+            if k in retried:
+                row["memory_retry"] = True
             if mode == "rag":
                 row["context_ids"] = contexts[t["id"]]["ids"]
             f.write(json.dumps(row) + "\n")

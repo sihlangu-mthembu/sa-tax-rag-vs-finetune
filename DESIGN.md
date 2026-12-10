@@ -211,6 +211,12 @@ Every result is reported whichever way it comes out, including setups that fail 
    project's one-copy-per-GPU layout and counts and logs any answer still lost to memory. Batch make-up affects
    only padding, not what each question's prompt contains.
 
+   A third smoke test showed no losses for strong RAG, but the base model's agentic search can grow a single prompt
+   past 7,000 tokens, which doesn't fit on one T4 next to its model copy. The first project also cut prompts at
+   7,000 tokens from the end, removing the newest search result and the cue to answer. Now: no 7,000-token cut, and
+   any question lost to memory is rerun from the start on one model copy spread across both GPUs. Those answers are
+   flagged `memory_retry` in the run files.
+
 2. **New setup 7:** the base model's agentic run (setup 2) rerun with the memory fix and otherwise identical code
    (the first project's own loop, `agent.run_batch`). Setup 2 stays in the tables as published. Three comparisons
    are added: 5 vs 7 (the fine-tuning gain against a fixed baseline), 7 vs 2 (the effect of the fix) and 3 vs 7.
