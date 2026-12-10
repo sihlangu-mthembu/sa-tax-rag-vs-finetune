@@ -205,8 +205,11 @@ Every result is reported whichever way it comes out, including setups that fail 
    **Cause and fix** (found after a second smoke test, same day). The code retried an out-of-memory batch in halves
    *inside* the exception handler, where the traceback keeps the failed attempt's GPU memory alive, so every
    retry failed in a cascade down to single questions. Splitting the model across both GPUs (tried first) did not
-   help; the same 8 of 12 hard questions were lost. The kernel now retries outside the handler, keeps the first
-   project's one-copy-per-GPU layout, and counts and logs every answer still lost to memory.
+   help; the same 8 of 12 hard questions were lost. Retrying outside the handler then crashed the GPU ("illegal
+   memory access"), so the kernel now avoids running out of memory instead: batches are capped at 20,000 tokens
+   (prompt plus new tokens) rather than a fixed 8 questions, so long prompts go in smaller batches. It keeps the first
+   project's one-copy-per-GPU layout and counts and logs any answer still lost to memory. Batch make-up affects
+   only padding, not what each question's prompt contains.
 
 2. **New setup 7:** the base model's agentic run (setup 2) rerun with the memory fix and otherwise identical code
    (the first project's own loop, `agent.run_batch`). Setup 2 stays in the tables as published. Three comparisons

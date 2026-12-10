@@ -6,9 +6,9 @@
    - mode "rag":  passages in the user message, calculator tool only (no search);
    - mode "calc": no passages, calculator tool only;
    - mode "agentic": the first project's loop unchanged (model searches with BM25 and calls the calculator).
-Memory: out-of-memory batches are split and retried outside the exception handler (the first project retried
-inside it, so the failed attempt's memory stayed taken and long prompts came back as empty answers). Every answer
-still lost to memory is counted and logged.
+Memory: batches are capped by total tokens, so long prompts go in small batches and memory doesn't run out (the
+first project used a fixed 8 per batch; long prompts ran out of memory and came back as empty answers). If memory
+runs out anyway, the batch is split and retried outside the exception handler, and every lost answer is logged.
 Code, test set, knowledge base and calculator come from the sa-tax-bundle dataset (the first project's bundle).
 Writes /kaggle/working/contexts.jsonl and <tag>__<mode>.jsonl (one generation per question)."""
 CONFIG = {}
@@ -26,7 +26,6 @@ DENSE = "BAAI/bge-base-en-v1.5"
 DENSE_QUERY = "Represent this sentence for searching relevant passages: "
 RERANK = "BAAI/bge-reranker-v2-m3"
 OUT = Path("/kaggle/working")
-os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
 T0 = time.time()
 
 
@@ -245,12 +244,26 @@ def make_generate(models):
                                  pad_token_id=tok.pad_token_id)
             return [tok.decode(r, skip_special_tokens=True).strip() for r in g[:, enc["input_ids"].shape[1]:]]
 
-    def generate_batch(convs, bs=CONFIG.get("batch_size", 8), max_new=700):
-        order = sorted(range(len(convs)), key=lambda i: sum(len(m["content"]) for m in convs[i]))
-        srt = [convs[i] for i in order]
-        chunks = [srt[i:i + bs] for i in range(0, len(srt), bs)]
+    def generate_batch(convs, bs=CONFIG.get("batch_size", 8), max_new=700, budget=CONFIG.get("token_budget", 20000)):
+        # Batches are capped by total tokens (prompt + new tokens), not only by count: 8 long prompts at once is
+        # what ran out of memory. Short prompts still go 8 at a time, long ones in smaller batches.
+        n_tok = [len(x) for x in tok([render(c) for c in convs], add_special_tokens=False)["input_ids"]]
+        order = sorted(range(len(convs)), key=lambda i: n_tok[i])
+        chunks, cur, cur_max = [], [], 0
+        for i in order:
+            longest = max(cur_max, n_tok[i] + max_new)
+            if cur and (len(cur) + 1 > bs or (len(cur) + 1) * longest > budget):
+                chunks.append(cur)
+                cur, longest = [], n_tok[i] + max_new
+            cur.append(i)
+            cur_max = longest
+        if cur:
+            chunks.append(cur)
+        STATS["batches"] = STATS.get("batches", 0) + len(chunks)
+        srt_chunks = [[convs[i] for i in c] for c in chunks]
+        order = [i for c in chunks for i in c]
         with ThreadPoolExecutor(len(models)) as ex:
-            parts = list(ex.map(gen_chunk, [(models[k % len(models)], c, max_new) for k, c in enumerate(chunks)]))
+            parts = list(ex.map(gen_chunk, [(models[k % len(models)], c, max_new) for k, c in enumerate(srt_chunks)]))
         flat = [x for p in parts for x in p]
         out = [None] * len(convs)
         for k, i in enumerate(order):
@@ -269,7 +282,7 @@ for which, mode in RUNS:
         models = load(which)
         loaded = which
         log("loaded", which, BASE_MODEL, ADAPTER if which == "ft" else "", "copies", len(models))
-    STATS.update(prompts=0, truncated=0, longest=0, oom_splits=0, lost_to_memory=0, lost_lengths=[])
+    STATS.update(prompts=0, truncated=0, longest=0, oom_splits=0, lost_to_memory=0, lost_lengths=[], batches=0)
     t1 = time.time()
     if mode == "agentic":
         res = agent.run_batch([t["question"] for t in tests], make_generate(models), search, with_tools=True)
