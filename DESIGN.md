@@ -202,8 +202,11 @@ Every result is reported whichever way it comes out, including setups that fail 
    (setup 5) has none, because it searches less. So the published baseline of 52.7% was held down by a memory
    failure, not only by the model, and the published 26-point fine-tuning gain is overstated by an unknown amount.
 
-   **Fix:** one model copy split across both T4s, which leaves far more memory for long prompts. Every answer still
-   lost to memory is now counted and logged.
+   **Cause and fix** (found after a second smoke test, same day). The code retried an out-of-memory batch in halves
+   *inside* the exception handler, where the traceback keeps the failed attempt's GPU memory alive, so every
+   retry failed in a cascade down to single questions. Splitting the model across both GPUs (tried first) did not
+   help; the same 8 of 12 hard questions were lost. The kernel now retries outside the handler, keeps the first
+   project's one-copy-per-GPU layout, and counts and logs every answer still lost to memory.
 
 2. **New setup 7:** the base model's agentic run (setup 2) rerun with the memory fix and otherwise identical code
    (the first project's own loop, `agent.run_batch`). Setup 2 stays in the tables as published. Three comparisons

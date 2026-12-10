@@ -6,8 +6,9 @@
    - mode "rag":  passages in the user message, calculator tool only (no search);
    - mode "calc": no passages, calculator tool only;
    - mode "agentic": the first project's loop unchanged (model searches with BM25 and calls the calculator).
-Memory: one model copy split across both GPUs (the first project ran one copy per GPU, and long prompts ran out of
-memory and came back as empty answers). Every answer still lost to memory is logged.
+Memory: out-of-memory batches are split and retried outside the exception handler (the first project retried
+inside it, so the failed attempt's memory stayed taken and long prompts came back as empty answers). Every answer
+still lost to memory is counted and logged.
 Code, test set, knowledge base and calculator come from the sa-tax-bundle dataset (the first project's bundle).
 Writes /kaggle/working/contexts.jsonl and <tag>__<mode>.jsonl (one generation per question)."""
 CONFIG = {}
@@ -18,7 +19,7 @@ BASE_MODEL = CONFIG.get("model", "Qwen/Qwen3.5-4B")
 ADAPTER = CONFIG.get("adapter", "EmperiusG/sa-tax-assistant-lora")
 TAGS = {"base": "qwen3.5-4b-base", "ft": "qwen35-4b-sa-tax-ft"}       # same names as the first project's runs
 RUNS = CONFIG.get("runs", [["base", "rag"], ["base", "agentic"], ["base", "calc"], ["ft", "rag"], ["ft", "calc"]])
-SPLIT = CONFIG.get("split", True)      # one copy across both GPUs
+SPLIT = CONFIG.get("split", False)     # True = one copy across both GPUs; default as the first project
 LIMIT = CONFIG.get("limit")
 K, CAND, CHARS = 8, 50, 1200
 DENSE = "BAAI/bge-base-en-v1.5"
@@ -52,56 +53,9 @@ def pip(*pkgs):
 pip("rank_bm25", "transformers>=4.56", "accelerate", "peft", "sentence-transformers>=3")
 # Kaggle ships torchao 0.10, which recent PEFT refuses to load next to LoRA; we don't use it.
 subprocess.run([sys.executable, "-m", "pip", "uninstall", "-y", "-q", "torchao"], check=False)
-PROBE = r'''
-import json, sys, time, torch
-from transformers import AutoModelForCausalLM, AutoTokenizer
-variant = sys.argv[1]
-kw = {"attn_implementation": "eager"} if variant == "eager" else {}
-tok = AutoTokenizer.from_pretrained("Qwen/Qwen3.5-4B")
-m = AutoModelForCausalLM.from_pretrained("Qwen/Qwen3.5-4B", dtype=torch.float16, device_map="auto", **kw).eval()
-print("variant", variant, "attn", m.config._attn_implementation, "devices", sorted({str(p.device) for p in m.parameters()}), flush=True)
-text = open("/tmp/probe_text.txt").read()
-ids_all = tok(text, return_tensors="pt", add_special_tokens=False)["input_ids"]
-for L in [1000, 2000, 3000, 4000, 5500]:
-    ids = ids_all[:, :L].to("cuda:0")
-    for what in ["forward", "generate"]:
-        for d in range(torch.cuda.device_count()):
-            torch.cuda.reset_peak_memory_stats(d)
-        torch.cuda.empty_cache()
-        t = time.time()
-        try:
-            with torch.no_grad():
-                if what == "forward":
-                    m(input_ids=ids, use_cache=True, logits_to_keep=1)
-                else:
-                    m.generate(input_ids=ids, attention_mask=torch.ones_like(ids), max_new_tokens=16, do_sample=False)
-            ok = "ok"
-        except torch.OutOfMemoryError:
-            ok = "OOM"
-        peaks = [round(torch.cuda.max_memory_allocated(d) / 1e9, 2) for d in range(torch.cuda.device_count())]
-        print(json.dumps({"variant": variant, "L": L, "what": what, "result": ok, "peak_GB": peaks,
-                          "sec": round(time.time() - t, 1)}), flush=True)
-'''
-
-
-def memory_probe():
-    from pathlib import Path as _P
-    words = " ".join(_P(f).read_text() for f in sorted(glob.glob(str(B / "knowledge" / "cards" / "*.md"))))
-    _P("/tmp/probe_text.txt").write_text((words + " ") * 5)
-    _P("/tmp/probe.py").write_text(PROBE)
-    for variant in ["sdpa", "eager"]:
-        subprocess.run([sys.executable, "/tmp/probe.py", variant], check=False)
-    pip("flash-linear-attention")
-    r = subprocess.run([sys.executable, "-c", "import fla; print('fla', fla.__version__)"], capture_output=True, text=True)
-    print(r.stdout, r.stderr[-500:], flush=True)
-    subprocess.run([sys.executable, "/tmp/probe.py", "fla"], check=False)
-    raise SystemExit("probe done")
-
-
 B = find_bundle()
 sys.path.insert(0, str(B))
-if CONFIG.get("probe"):
-    memory_probe()
+
 from harness import agent, tools  # noqa: E402
 from harness.retrieval import Search, tokens  # noqa: E402
 import numpy as np  # noqa: E402
@@ -261,6 +215,24 @@ def make_generate(models):
     def gen_chunk(args):
         mdl, convs, max_new = args
         try:
+            return gen_once(mdl, convs, max_new)
+        except torch.OutOfMemoryError:
+            pass
+        # Recover OUTSIDE the except block. Inside it, the exception's traceback keeps every tensor of the failed
+        # attempt alive, so retries there run with that memory still taken and fail in a cascade (the first
+        # project's code did this, which is where its empty answers came from).
+        gc.collect()
+        torch.cuda.empty_cache()
+        if len(convs) == 1:
+            STATS["lost_to_memory"] += 1
+            STATS["lost_lengths"].append(len(tok(render(convs[0]), add_special_tokens=False)["input_ids"]))
+            return [""]
+        STATS["oom_splits"] += 1
+        h = len(convs) // 2
+        return gen_chunk((mdl, convs[:h], max_new)) + gen_chunk((mdl, convs[h:], max_new))
+
+    def gen_once(mdl, convs, max_new):
+        if True:
             texts = [render(c) for c in convs]
             lens = [len(x) for x in tok(texts, add_special_tokens=False)["input_ids"]]
             STATS["prompts"] += len(lens)
@@ -272,15 +244,6 @@ def make_generate(models):
                                  top_k=None, stop_strings=["</tool>", "</answer>"], tokenizer=tok,
                                  pad_token_id=tok.pad_token_id)
             return [tok.decode(r, skip_special_tokens=True).strip() for r in g[:, enc["input_ids"].shape[1]:]]
-        except torch.OutOfMemoryError:
-            torch.cuda.empty_cache()
-            if len(convs) == 1:
-                STATS["lost_to_memory"] += 1
-                STATS["lost_lengths"].append(len(tok(render(convs[0]), add_special_tokens=False)["input_ids"]))
-                return [""]
-            STATS["oom_splits"] += 1
-            h = len(convs) // 2
-            return gen_chunk((mdl, convs[:h], max_new)) + gen_chunk((mdl, convs[h:], max_new))
 
     def generate_batch(convs, bs=CONFIG.get("batch_size", 8), max_new=700):
         order = sorted(range(len(convs)), key=lambda i: sum(len(m["content"]) for m in convs[i]))
