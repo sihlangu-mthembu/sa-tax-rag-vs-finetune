@@ -20,7 +20,7 @@ Fine-tuning still helps, but by far less than reported. Details, caveats and the
 
 Paused before the full comparison. The design was fixed in advance ([DESIGN.md](DESIGN.md), including a dated
 Deviations section), and the strong-RAG pipeline, scorer and workflows are built and tested. RESULTS.md lists the
-three steps to finish.
+three steps to finish. **Picking this up? Start with [HANDOFF.md](HANDOFF.md).**
 
 ## Layout
 
