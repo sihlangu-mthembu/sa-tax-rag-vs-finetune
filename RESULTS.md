@@ -10,9 +10,23 @@ empty**. The model didn't get them wrong; it never produced them.
 
 | | Base model | Fine-tuned | Gap |
 |---|---|---|---|
-| Published, all 338 questions | 52.7% | 78.4% | **25.7 pts** |
-| The 227 questions the baseline answered | 78.4% | 87.0% | **8.6 pts** |
-| The 111 empty answers, scored as 0 | 0% | 60.8% | 20.0 pts of the 25.7 |
+| Published (old transformers, 111 OOM blanks), all 338 questions | 52.7% | 78.4% | **25.7 pts** *(inflated)* |
+| **Clean rerun on same vLLM engine (0 OOM blanks), all 338 questions** | **72.9%** | **78.6%** | **+5.6 pts** *(true gain)* |
+| The 227 questions the old baseline answered | 78.4% | 87.0% | 8.6 pts |
+| The 111 empty answers in the old baseline, scored as 0 | 0% | 60.8% | 20.0 pts of the 25.7 |
+
+### Settled fine-tuning gain (16 December 2026)
+
+Rerunning both the base model (`qwen35-4b-base-vllm__tools`, `max_model_len=16384`, 0 OOM blanks; 7 answers empty because the base model exhausted all 5 search steps) and the fine-tuned adapter (`qwen35-4b-sa-tax-ft-vllm__tools`, 0 blanks) on the exact same vLLM engine and scoring both with the frozen 338-question judge (`sa-tax-assistant` commit `1cb8e6c`) settles the true fine-tuning gain:
+
+| Metric | Clean Base (vLLM) | Fine-Tuned (vLLM) | Delta |
+|---|---:|---:|---:|
+| **Overall** | **72.9%** | **78.6%** | **+5.6 pts** |
+| **All key figures right** | 76.4% | 85.6% | **+9.2 pts** |
+| **Written answers (judge)** | **67.8%** | 66.4% | **−1.4 pts** |
+| **Cites a right section** | 48.8% | 55.8% | **+7.0 pts** |
+
+By category, fine-tuning delivered large real gains on calculation discipline and conduct (`calc` 77.1% → 92.6%, `refuse` 70.0% → 100%, `uncertain` 59.1% → 77.3%, `year` 87.5% → 100%), while regressing on long-form synthesis and factual recall (`brief` 42.9% → 0.0%, `fact` 74.3% → 64.3%, `pending` 100% → 85.7%, `apply` 67.1% → 63.8%).
 
 - **Cause:** when a batch of long prompts ran out of GPU memory, the code retried it in smaller pieces *inside*
   the exception handler. There, the traceback keeps the failed attempt's memory allocated, so every retry also
