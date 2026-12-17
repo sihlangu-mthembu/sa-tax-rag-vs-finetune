@@ -1,150 +1,26 @@
-[{"stream_name":"stdout","time":22.611669018,"data":"[   0.3 min] bundle /kaggle/input/datasets/sihlangumthembu/sa-tax-bundle questions 338 GPUs 2\n"}
-,{"stream_name":"stdout","time":24.838144033,"data":"[   0.4 min] passages 1126\n"}
-,{"stream_name":"stderr","time":69.14486594,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
-,{"stream_name":"stderr","time":74.404777396,"data":"\rLoading weights:   0%|          | 0/199 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 199/199 [00:00\u003c00:00, 2488.62it/s]\n"}
-,{"stream_name":"stderr","time":119.818738027,"data":"\rLoading weights:   0%|          | 0/393 [00:00\u003c?, ?it/s]\rLoading weights:   2%|▏         | 9/393 [00:00\u003c00:21, 17.63it/s]\rLoading weights: 100%|██████████| 393/393 [00:00\u003c00:00, 745.77it/s]\n"}
-,{"stream_name":"stdout","time":596.428274621,"data":"[   9.9 min] retrieval done; example fact-01 ['card:individual-rates#1', 'card:individual-rates#3', 'budget-tax-guide-2026#0', 'sars-budget-2026-faq#8']\n"}
-,{"stream_name":"stderr","time":649.091793295,"data":"\rFetching 2 files:   0%|          | 0/2 [00:00\u003c?, ?it/s]\rFetching 2 files:  50%|█████     | 1/2 [00:44\u003c00:44, 44.81s/it]\rFetching 2 files: 100%|██████████| 2/2 [00:47\u003c00:00, 19.90s/it]\rFetching 2 files: 100%|██████████| 2/2 [00:47\u003c00:00, 23.64s/it]\n"}
-,{"stream_name":"stderr","time":653.416635624,"data":"\rLoading weights:   0%|          | 0/426 [00:00\u003c?, ?it/s]\rLoading weights:   0%|          | 1/426 [00:01\u003c13:28,  1.90s/it]\rLoading weights:  40%|████      | 172/426 [00:02\u003c00:02, 119.77it/s]\rLoading weights:  64%|██████▍   | 272/426 [00:02\u003c00:01, 123.18it/s]\rLoading weights:  78%|███████▊  | 332/426 [00:03\u003c00:00, 120.89it/s]\rLoading weights:  88%|████████▊ | 373/426 [00:03\u003c00:00, 123.37it/s]\rLoading weights:  95%|█████████▍| 404/426 [00:03\u003c00:00, 131.73it/s]\rLoading weights: 100%|██████████| 426/426 [00:03\u003c00:00, 107.65it/s]\n"}
-,{"stream_name":"stderr","time":665.519614669,"data":"\rLoading weights:   0%|          | 0/426 [00:00\u003c?, ?it/s]\rLoading weights:   0%|          | 1/426 [00:01\u003c13:47,  1.95s/it]\rLoading weights:  31%|███       | 132/426 [00:02\u003c00:03, 86.59it/s]\rLoading weights:  42%|████▏     | 181/426 [00:02\u003c00:02, 108.47it/s]\rLoading weights:  51%|█████     | 217/426 [00:02\u003c00:01, 107.64it/s]\rLoading weights:  57%|█████▋    | 243/426 [00:02\u003c00:01, 107.74it/s]\rLoading weights:  62%|██████▏   | 264/426 [00:03\u003c00:01, 108.89it/s]\rLoading weights:  66%|██████▌   | 282/426 [00:03\u003c00:01, 106.98it/s]\rLoading weights:  70%|██████▉   | 297/426 [00:03\u003c00:01, 110.32it/s]\rLoading weights:  73%|███████▎  | 312/426 [00:03\u003c00:01, 103.44it/s]\rLoading weights:  77%|███████▋  | 326/426 [00:03\u003c00:00, 106.13it/s]\rLoading weights:  81%|████████  | 345/426 [00:03\u003c00:00, 110.77it/s]\rLoading weights:  84%|████████▍ | 359/426 [00:04\u003c00:00, 105.58it/s]\rLoading weights:  87%|████████▋ | 371/426 [00:04\u003c00:00, 100.74it/s]\rLoading weights:  93%|█████████▎| 397/426 [00:04\u003c00:00, 112.26it/s]\rLoading weights:  97%|█████████▋| 412/426 [00:04\u003c00:00, 109.06it/s]\rLoading weights: 100%|██████████| 426/426 [00:04\u003c00:00, 93.23it/s] \n"}
-,{"stream_name":"stderr","time":667.992700725,"data":"[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.\n"}
-,{"stream_name":"stderr","time":673.521183351,"data":"[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.\n"}
-,{"stream_name":"stderr","time":674.017532579,"data":"[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.\n"}
-,{"stream_name":"stderr","time":674.020148511,"data":"[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.\n"}
-,{"stream_name":"stdout","time":674.675588274,"data":"[  11.2 min] loaded ft Qwen/Qwen3.5-4B EmperiusG/sa-tax-assistant-lora copies 2\n"}
-,{"stream_name":"stdout","time":2621.300663605,"data":"[  43.7 min] ft rag first pass {'prompts': 519, 'truncated': 0, 'longest': 6303, 'oom_splits': 4, 'lost_to_memory': 5, 'lost_lengths': [5656, 6230, 6230, 6230, 6303], 'batches': 147} -\u003e rerunning 6 lost questions on both GPUs\n"}
-,{"stream_name":"stderr","time":2626.700255243,"data":"\rLoading weights:   0%|          | 0/426 [00:00\u003c?, ?it/s]\rLoading weights:   0%|          | 1/426 [00:01\u003c12:35,  1.78s/it]\rLoading weights:  31%|███▏      | 134/426 [00:01\u003c00:03, 95.13it/s]\rLoading weights:  43%|████▎     | 183/426 [00:02\u003c00:02, 117.48it/s]\rLoading weights:  52%|█████▏    | 220/426 [00:02\u003c00:01, 112.14it/s]\rLoading weights:  58%|█████▊    | 246/426 [00:02\u003c00:01, 113.09it/s]\rLoading weights:  63%|██████▎   | 267/426 [00:02\u003c00:01, 112.70it/s]\rLoading weights:  67%|██████▋   | 285/426 [00:03\u003c00:01, 115.33it/s]\rLoading weights:  71%|███████   | 301/426 [00:03\u003c00:01, 110.35it/s]\rLoading weights:  74%|███████▍  | 315/426 [00:03\u003c00:01, 107.71it/s]\rLoading weights:  77%|███████▋  | 328/426 [00:03\u003c00:00, 111.63it/s]\rLoading weights:  81%|████████  | 343/426 [00:03\u003c00:00, 116.05it/s]\rLoading weights:  84%|████████▍ | 357/426 [00:03\u003c00:00, 119.14it/s]\rLoading weights:  87%|████████▋ | 370/426 [00:03\u003c00:00, 107.00it/s]\rLoading weights:  90%|████████▉ | 383/426 [00:04\u003c00:00, 97.76it/s] \rLoading weights:  96%|█████████▌| 407/426 [00:04\u003c00:00, 114.11it/s]\rLoading weights:  98%|█████████▊| 419/426 [00:04\u003c00:00, 106.28it/s]\rLoading weights: 100%|██████████| 426/426 [00:04\u003c00:00, 97.54it/s] \n"}
-,{"stream_name":"stderr","time":2635.044361395,"data":"Traceback (most recent call last):\n"}
-,{"stream_name":"stderr","time":2635.048844755,"data":"  File \"/kaggle/src/script.py\", line 309, in \u003cmodule\u003e\n"}
-,{"stream_name":"stderr","time":2635.048861148,"data":"    sub = run_mode([tests[k] for k in lost_idx], big)\n"}
-,{"stream_name":"stderr","time":2635.048880028,"data":"  File \"/kaggle/src/script.py\", line 293, in run_mode\n"}
-,{"stream_name":"stderr","time":2635.048887328,"data":"    return run_batch(system, [rag_user(t) if mode == \"rag\" else t[\"question\"] for t in subset], make_generate(mdls))\n"}
-,{"stream_name":"stderr","time":2635.048902151,"data":"  File \"/kaggle/src/script.py\", line 164, in run_batch\n"}
-,{"stream_name":"stderr","time":2635.048908387,"data":"    replies = generate_batch([convs[i] for i in active])\n"}
-,{"stream_name":"stderr","time":2635.049054697,"data":"  File \"/kaggle/src/script.py\", line 268, in generate_batch\n"}
-,{"stream_name":"stderr","time":2635.049081884,"data":"    parts = list(ex.map(gen_chunk, [(models[k % len(models)], c, max_new) for k, c in enumerate(srt_chunks)]))\n"}
-,{"stream_name":"stderr","time":2635.049087844,"data":"  File \"/usr/lib/python3.13/concurrent/futures/_base.py\", line 625, in result_iterator\n"}
-,{"stream_name":"stderr","time":2635.049092917,"data":"    yield _result_or_cancel(fs.pop())\n"}
-,{"stream_name":"stderr","time":2635.049097759,"data":"          ~~~~~~~~~~~~~~~~~^^^^^^^^^^\n"}
-,{"stream_name":"stderr","time":2635.049180768,"data":"  File \"/usr/lib/python3.13/concurrent/futures/_base.py\", line 318, in _result_or_cancel\n"}
-,{"stream_name":"stderr","time":2635.04919884,"data":"    return fut.result(timeout)\n"}
-,{"stream_name":"stderr","time":2635.049203896,"data":"           ~~~~~~~~~~^^^^^^^^^\n"}
-,{"stream_name":"stderr","time":2635.049208102,"data":"  File \"/usr/lib/python3.13/concurrent/futures/_base.py\", line 460, in result\n"}
-,{"stream_name":"stderr","time":2635.049212559,"data":"    return self.__get_result()\n"}
-,{"stream_name":"stderr","time":2635.04921658,"data":"           ~~~~~~~~~~~~~~~~~^^\n"}
-,{"stream_name":"stderr","time":2635.049285444,"data":"  File \"/usr/lib/python3.13/concurrent/futures/_base.py\", line 402, in __get_result\n"}
-,{"stream_name":"stderr","time":2635.049293467,"data":"    raise self._exception\n"}
-,{"stream_name":"stderr","time":2635.049297458,"data":"  File \"/usr/lib/python3.13/concurrent/futures/thread.py\", line 59, in run\n"}
-,{"stream_name":"stderr","time":2635.049301555,"data":"    result = self.fn(*self.args, **self.kwargs)\n"}
-,{"stream_name":"stderr","time":2635.049343876,"data":"  File \"/kaggle/src/script.py\", line 218, in gen_chunk\n"}
-,{"stream_name":"stderr","time":2635.049349478,"data":"    return gen_once(mdl, convs, max_new)\n"}
-,{"stream_name":"stderr","time":2635.04938222,"data":"  File \"/kaggle/src/script.py\", line 244, in gen_once\n"}
-,{"stream_name":"stderr","time":2635.049387439,"data":"    g = mdl.generate(**enc, max_new_tokens=max_new, do_sample=False, temperature=None, top_p=None,\n"}
-,{"stream_name":"stderr","time":2635.04939159,"data":"                     top_k=None, stop_strings=[\"\u003c/tool\u003e\", \"\u003c/answer\u003e\"], tokenizer=tok,\n"}
-,{"stream_name":"stderr","time":2635.049396169,"data":"                     pad_token_id=tok.pad_token_id)\n"}
-,{"stream_name":"stderr","time":2635.049501678,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/utils/_contextlib.py\", line 124, in decorate_context\n"}
-,{"stream_name":"stderr","time":2635.049510814,"data":"    return func(*args, **kwargs)\n"}
-,{"stream_name":"stderr","time":2635.049515718,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/generation/utils.py\", line 2989, in generate\n"}
-,{"stream_name":"stderr","time":2635.049520074,"data":"    result = decoding_method(\n"}
-,{"stream_name":"stderr","time":2635.049524488,"data":"        self,\n"}
-,{"stream_name":"stderr","time":2635.049528858,"data":"    ...\u003c5 lines\u003e...\n"}
-,{"stream_name":"stderr","time":2635.049533116,"data":"        **model_kwargs,\n"}
-,{"stream_name":"stderr","time":2635.04953786,"data":"    )\n"}
-,{"stream_name":"stderr","time":2635.049576454,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/generation/utils.py\", line 3189, in _sample\n"}
-,{"stream_name":"stderr","time":2635.049585429,"data":"    outputs = self._prefill(\n"}
-,{"stream_name":"stderr","time":2635.049590202,"data":"        input_ids,\n"}
-,{"stream_name":"stderr","time":2635.049593903,"data":"    ...\u003c2 lines\u003e...\n"}
-,{"stream_name":"stderr","time":2635.049597902,"data":"        is_first_iteration=not generation_config.is_assistant,\n"}
-,{"stream_name":"stderr","time":2635.049612935,"data":"    )\n"}
-,{"stream_name":"stderr","time":2635.049621657,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/generation/utils.py\", line 4300, in _prefill\n"}
-,{"stream_name":"stderr","time":2635.049627036,"data":"    return self(**model_inputs, return_dict=True)\n"}
-,{"stream_name":"stderr","time":2635.049675885,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n"}
-,{"stream_name":"stderr","time":2635.049682598,"data":"    return self._call_impl(*args, **kwargs)\n"}
-,{"stream_name":"stderr","time":2635.049687267,"data":"           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
-,{"stream_name":"stderr","time":2635.04973696,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n"}
-,{"stream_name":"stderr","time":2635.049743667,"data":"    return forward_call(*args, **kwargs)\n"}
-,{"stream_name":"stderr","time":2635.049798347,"data":"  File \"/usr/local/lib/python3.13/dist-packages/accelerate/hooks.py\", line 192, in new_forward\n"}
-,{"stream_name":"stderr","time":2635.049809514,"data":"    output = module._old_forward(*args, **kwargs)\n"}
-,{"stream_name":"stderr","time":2635.049925728,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/utils/generic.py\", line 943, in wrapper\n"}
-,{"stream_name":"stderr","time":2635.04993301,"data":"    output = func(self, *args, **kwargs)\n"}
-,{"stream_name":"stderr","time":2635.049969038,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/models/qwen3_5/modeling_qwen3_5.py\", line 1709, in forward\n"}
-,{"stream_name":"stderr","time":2635.04998746,"data":"    outputs: BaseModelOutputWithPast = self.model(\n"}
-,{"stream_name":"stderr","time":2635.049992278,"data":"                                       ~~~~~~~~~~^\n"}
-,{"stream_name":"stderr","time":2635.049996336,"data":"        input_ids=input_ids,\n"}
-,{"stream_name":"stderr","time":2635.050000547,"data":"        ^^^^^^^^^^^^^^^^^^^^\n"}
-,{"stream_name":"stderr","time":2635.050004422,"data":"    ...\u003c5 lines\u003e...\n"}
-,{"stream_name":"stderr","time":2635.050008426,"data":"        **kwargs,\n"}
-,{"stream_name":"stderr","time":2635.050012225,"data":"        ^^^^^^^^^\n"}
-,{"stream_name":"stderr","time":2635.050016315,"data":"    )\n"}
-,{"stream_name":"stderr","time":2635.050020394,"data":"    ^\n"}
-,{"stream_name":"stderr","time":2635.050068823,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n"}
-,{"stream_name":"stderr","time":2635.050075818,"data":"    return self._call_impl(*args, **kwargs)\n"}
-,{"stream_name":"stderr","time":2635.050079854,"data":"           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
-,{"stream_name":"stderr","time":2635.050147184,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n"}
-,{"stream_name":"stderr","time":2635.050154103,"data":"    return forward_call(*args, **kwargs)\n"}
-,{"stream_name":"stderr","time":2635.050175252,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/utils/generic.py\", line 1081, in wrapper\n"}
-,{"stream_name":"stderr","time":2635.050183053,"data":"    output = func(self, *args, **kwargs)\n"}
-,{"stream_name":"stderr","time":2635.050278616,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/utils/output_capturing.py\", line 287, in wrapper\n"}
-,{"stream_name":"stderr","time":2635.050288024,"data":"    outputs = func(self, *args, **kwargs)\n"}
-,{"stream_name":"stderr","time":2635.050302024,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/models/qwen3_5/modeling_qwen3_5.py\", line 1278, in forward\n"}
-,{"stream_name":"stderr","time":2635.050313021,"data":"    hidden_states = decoder_layer(\n"}
-,{"stream_name":"stderr","time":2635.050316582,"data":"        hidden_states,\n"}
-,{"stream_name":"stderr","time":2635.05032051,"data":"    ...\u003c5 lines\u003e...\n"}
-,{"stream_name":"stderr","time":2635.050324736,"data":"        **kwargs,\n"}
-,{"stream_name":"stderr","time":2635.050329001,"data":"    )\n"}
-,{"stream_name":"stderr","time":2635.050341774,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/modeling_layers.py\", line 111, in __call__\n"}
-,{"stream_name":"stderr","time":2635.050346146,"data":"    return super().__call__(*args, **kwargs)\n"}
-,{"stream_name":"stderr","time":2635.050367349,"data":"           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
-,{"stream_name":"stderr","time":2635.050414835,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n"}
-,{"stream_name":"stderr","time":2635.050421606,"data":"    return self._call_impl(*args, **kwargs)\n"}
-,{"stream_name":"stderr","time":2635.050425425,"data":"           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
-,{"stream_name":"stderr","time":2635.050583291,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n"}
-,{"stream_name":"stderr","time":2635.050591885,"data":"    return forward_call(*args, **kwargs)\n"}
-,{"stream_name":"stderr","time":2635.050596595,"data":"  File \"/usr/local/lib/python3.13/dist-packages/accelerate/hooks.py\", line 192, in new_forward\n"}
-,{"stream_name":"stderr","time":2635.050601301,"data":"    output = module._old_forward(*args, **kwargs)\n"}
-,{"stream_name":"stderr","time":2635.050643302,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/models/qwen3_5/modeling_qwen3_5.py\", line 883, in forward\n"}
-,{"stream_name":"stderr","time":2635.050648995,"data":"    hidden_states, _ = self.self_attn(\n"}
-,{"stream_name":"stderr","time":2635.050652674,"data":"                       ~~~~~~~~~~~~~~^\n"}
-,{"stream_name":"stderr","time":2635.050657073,"data":"        hidden_states=hidden_states,\n"}
-,{"stream_name":"stderr","time":2635.050661349,"data":"        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
-,{"stream_name":"stderr","time":2635.050665819,"data":"    ...\u003c4 lines\u003e...\n"}
-,{"stream_name":"stderr","time":2635.050670092,"data":"        **kwargs,\n"}
-,{"stream_name":"stderr","time":2635.050674386,"data":"        ^^^^^^^^^\n"}
-,{"stream_name":"stderr","time":2635.050678747,"data":"    )\n"}
-,{"stream_name":"stderr","time":2635.050682988,"data":"    ^\n"}
-,{"stream_name":"stderr","time":2635.050712658,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n"}
-,{"stream_name":"stderr","time":2635.050722452,"data":"    return self._call_impl(*args, **kwargs)\n"}
-,{"stream_name":"stderr","time":2635.050726585,"data":"           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
-,{"stream_name":"stderr","time":2635.050746613,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n"}
-,{"stream_name":"stderr","time":2635.050752567,"data":"    return forward_call(*args, **kwargs)\n"}
-,{"stream_name":"stderr","time":2635.05082601,"data":"  File \"/usr/local/lib/python3.13/dist-packages/accelerate/hooks.py\", line 192, in new_forward\n"}
-,{"stream_name":"stderr","time":2635.050840354,"data":"    output = module._old_forward(*args, **kwargs)\n"}
-,{"stream_name":"stderr","time":2635.050893242,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/models/qwen3_5/modeling_qwen3_5.py\", line 792, in forward\n"}
-,{"stream_name":"stderr","time":2635.050908203,"data":"    attn_output, attn_weights = attention_interface(\n"}
-,{"stream_name":"stderr","time":2635.050912352,"data":"                                ~~~~~~~~~~~~~~~~~~~^\n"}
-,{"stream_name":"stderr","time":2635.050916096,"data":"        self,\n"}
-,{"stream_name":"stderr","time":2635.050920045,"data":"        ^^^^^\n"}
-,{"stream_name":"stderr","time":2635.050923606,"data":"    ...\u003c6 lines\u003e...\n"}
-,{"stream_name":"stderr","time":2635.05092739,"data":"        **kwargs,\n"}
-,{"stream_name":"stderr","time":2635.050931088,"data":"        ^^^^^^^^^\n"}
-,{"stream_name":"stderr","time":2635.050934723,"data":"    )\n"}
-,{"stream_name":"stderr","time":2635.050938352,"data":"    ^\n"}
-,{"stream_name":"stderr","time":2635.050950315,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/integrations/sdpa_attention.py\", line 170, in sdpa_attention_forward\n"}
-,{"stream_name":"stderr","time":2635.050954621,"data":"    attn_output = torch.nn.functional.scaled_dot_product_attention(\n"}
-,{"stream_name":"stderr","time":2635.05097206,"data":"        query,\n"}
-,{"stream_name":"stderr","time":2635.050975304,"data":"    ...\u003c6 lines\u003e...\n"}
-,{"stream_name":"stderr","time":2635.050978988,"data":"        **sdpa_kwargs,\n"}
-,{"stream_name":"stderr","time":2635.050990465,"data":"    )\n"}
-,{"stream_name":"stderr","time":2635.051111959,"data":"torch.AcceleratorError: CUDA error: unspecified launch failure\n"}
-,{"stream_name":"stderr","time":2635.051120102,"data":"Search for `cudaErrorLaunchFailure' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.\n"}
-,{"stream_name":"stderr","time":2635.051124808,"data":"CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\n"}
-,{"stream_name":"stderr","time":2635.051128592,"data":"For debugging consider passing CUDA_LAUNCH_BLOCKING=1\n"}
-,{"stream_name":"stderr","time":2635.05113205,"data":"Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.\n"}
-,{"stream_name":"stderr","time":2635.051135673,"data":"\n"}
-,{"stream_name":"stderr","time":2648.661755066,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
-,{"stream_name":"stderr","time":2648.661802043,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
-,{"stream_name":"stderr","time":2649.072461785,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
-,{"stream_name":"stderr","time":2649.072489061,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
-,{"stream_name":"stderr","time":2650.022182688,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
-,{"stream_name":"stderr","time":2651.501062392,"data":"[NbConvertApp] Writing 360529 bytes to __results__.html\n"}
+[{"stream_name":"stdout","time":11.818985774,"data":"[   0.2 min] bundle /kaggle/input/datasets/sihlangumthembu/sa-tax-bundle questions 338 GPUs 2\n"}
+,{"stream_name":"stdout","time":14.015343258,"data":"[   0.2 min] passages 1126\n"}
+,{"stream_name":"stderr","time":40.406632759,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":48.036108732,"data":"\rLoading weights:   0%|          | 0/199 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 199/199 [00:00\u003c00:00, 2504.61it/s]\n"}
+,{"stream_name":"stderr","time":94.646972193,"data":"\rLoading weights:   0%|          | 0/393 [00:00\u003c?, ?it/s]\rLoading weights:   2%|▏         | 9/393 [00:00\u003c00:20, 18.99it/s]\rLoading weights: 100%|██████████| 393/393 [00:00\u003c00:00, 778.84it/s]\n"}
+,{"stream_name":"stdout","time":599.733210404,"data":"[  10.0 min] retrieval done; example fact-01 ['card:individual-rates#1', 'card:individual-rates#3', 'budget-tax-guide-2026#0', 'sars-budget-2026-faq#8']\n"}
+,{"stream_name":"stderr","time":651.879970319,"data":"\rFetching 2 files:   0%|          | 0/2 [00:00\u003c?, ?it/s]\rFetching 2 files:  50%|█████     | 1/2 [00:47\u003c00:47, 47.32s/it]\rFetching 2 files: 100%|██████████| 2/2 [00:47\u003c00:00, 23.66s/it]\n"}
+,{"stream_name":"stderr","time":656.989030828,"data":"\rLoading weights:   0%|          | 0/426 [00:00\u003c?, ?it/s]\rLoading weights:   0%|          | 1/426 [00:02\u003c14:45,  2.08s/it]\rLoading weights:  31%|███       | 133/426 [00:02\u003c00:03, 83.58it/s]\rLoading weights:  45%|████▌     | 193/426 [00:02\u003c00:02, 94.02it/s]\rLoading weights:  54%|█████▍    | 231/426 [00:03\u003c00:01, 99.67it/s]\rLoading weights:  61%|██████    | 259/426 [00:03\u003c00:01, 97.35it/s]\rLoading weights:  66%|██████▌   | 280/426 [00:03\u003c00:01, 103.44it/s]\rLoading weights:  70%|███████   | 299/426 [00:03\u003c00:01, 109.11it/s]\rLoading weights:  74%|███████▍  | 317/426 [00:03\u003c00:01, 101.39it/s]\rLoading weights:  78%|███████▊  | 332/426 [00:04\u003c00:00, 102.68it/s]\rLoading weights:  81%|████████  | 346/426 [00:04\u003c00:00, 104.58it/s]\rLoading weights:  84%|████████▍ | 359/426 [00:04\u003c00:00, 105.91it/s]\rLoading weights:  88%|████████▊ | 376/426 [00:04\u003c00:00, 118.88it/s]\rLoading weights:  92%|█████████▏| 390/426 [00:04\u003c00:00, 119.93it/s]\rLoading weights:  95%|█████████▍| 404/426 [00:04\u003c00:00, 114.84it/s]\rLoading weights:  98%|█████████▊| 417/426 [00:04\u003c00:00, 108.90it/s]\rLoading weights: 100%|██████████| 426/426 [00:04\u003c00:00, 88.78it/s] \n"}
+,{"stream_name":"stderr","time":666.888013217,"data":"\rLoading weights:   0%|          | 0/426 [00:00\u003c?, ?it/s]\rLoading weights:   0%|          | 1/426 [00:02\u003c14:20,  2.03s/it]\rLoading weights:  37%|███▋      | 159/426 [00:02\u003c00:02, 104.20it/s]\rLoading weights:  58%|█████▊    | 248/426 [00:02\u003c00:01, 112.85it/s]\rLoading weights:  71%|███████   | 302/426 [00:03\u003c00:01, 116.41it/s]\rLoading weights:  80%|███████▉  | 340/426 [00:03\u003c00:00, 116.54it/s]\rLoading weights:  87%|████████▋ | 369/426 [00:03\u003c00:00, 119.04it/s]\rLoading weights:  92%|█████████▏| 393/426 [00:04\u003c00:00, 119.84it/s]\rLoading weights:  97%|█████████▋| 413/426 [00:04\u003c00:00, 117.85it/s]\rLoading weights: 100%|██████████| 426/426 [00:04\u003c00:00, 99.56it/s] \n"}
+,{"stream_name":"stderr","time":669.973818538,"data":"[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.\n"}
+,{"stream_name":"stderr","time":671.872708055,"data":"[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.\n"}
+,{"stream_name":"stderr","time":672.160191829,"data":"[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.\n"}
+,{"stream_name":"stderr","time":672.162503725,"data":"[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.\n"}
+,{"stream_name":"stdout","time":672.815188827,"data":"[  11.2 min] loaded ft Qwen/Qwen3.5-4B EmperiusG/sa-tax-assistant-lora copies 2\n"}
+,{"stream_name":"stdout","time":3469.0472223,"data":"[  57.8 min] ft rag first pass {'prompts': 522, 'truncated': 0, 'longest': 6230, 'oom_splits': 6, 'lost_to_memory': 5, 'lost_lengths': [6228, 6230, 6230, 6230, 6091], 'batches': 272} -\u003e rerunning 5 lost questions on both GPUs\n"}
+,{"stream_name":"stderr","time":3474.513936035,"data":"\rLoading weights:   0%|          | 0/426 [00:00\u003c?, ?it/s]\rLoading weights:   0%|          | 1/426 [00:01\u003c12:38,  1.78s/it]\rLoading weights:  31%|███       | 132/426 [00:01\u003c00:03, 93.88it/s]\rLoading weights:  43%|████▎     | 183/426 [00:02\u003c00:02, 101.03it/s]\rLoading weights:  51%|█████     | 216/426 [00:02\u003c00:02, 98.80it/s] \rLoading weights:  56%|█████▋    | 240/426 [00:02\u003c00:01, 97.73it/s]\rLoading weights:  61%|██████    | 259/426 [00:03\u003c00:01, 102.30it/s]\rLoading weights:  65%|██████▌   | 277/426 [00:03\u003c00:01, 109.19it/s]\rLoading weights:  69%|██████▉   | 293/426 [00:03\u003c00:01, 107.55it/s]\rLoading weights:  72%|███████▏  | 308/426 [00:03\u003c00:01, 106.46it/s]\rLoading weights:  77%|███████▋  | 326/426 [00:03\u003c00:00, 116.94it/s]\rLoading weights:  80%|███████▉  | 340/426 [00:03\u003c00:00, 118.90it/s]\rLoading weights:  83%|████████▎ | 354/426 [00:03\u003c00:00, 110.56it/s]\rLoading weights:  86%|████████▌ | 367/426 [00:04\u003c00:00, 107.96it/s]\rLoading weights:  89%|████████▉ | 379/426 [00:04\u003c00:00, 107.18it/s]\rLoading weights:  93%|█████████▎| 396/426 [00:04\u003c00:00, 121.66it/s]\rLoading weights:  96%|█████████▌| 410/426 [00:04\u003c00:00, 123.83it/s]\rLoading weights:  99%|█████████▉| 423/426 [00:04\u003c00:00, 110.80it/s]\rLoading weights: 100%|██████████| 426/426 [00:04\u003c00:00, 92.91it/s] \n"}
+,{"stream_name":"stdout","time":3651.482740672,"data":"[  60.8 min] ft rag done in 49.6 min -\u003e qwen35-4b-sa-tax-ft__rag.jsonl prompt tokens {'prompts': 11, 'truncated': 0, 'longest': 6306, 'oom_splits': 0, 'lost_to_memory': 0, 'lost_lengths': [], 'batches': 11}\n"}
+,{"stream_name":"stdout","time":3651.483052607,"data":"[  60.8 min] sample: According to the Budget 2026 Tax Guide [1], the primary rebate for individuals for the 2026/27 tax year is R17 820. Not tax advice.\n"}
+,{"stream_name":"stdout","time":3651.48354561,"data":"[  60.8 min] all runs done\n"}
+,{"stream_name":"stderr","time":3658.650878944,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":3658.650911597,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":3658.855984739,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":3658.85601319,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":3659.627879285,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":3660.606113558,"data":"[NbConvertApp] Writing 360646 bytes to __results__.html\n"}
 ]
