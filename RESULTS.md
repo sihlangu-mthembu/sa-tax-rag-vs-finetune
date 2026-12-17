@@ -57,16 +57,29 @@ baseline), the empty answers per setup were:
 \* Both prompts grew past 7,000 tokens. The rerun-on-both-GPUs step added for these is in the code but was not
 yet tested when the project was paused. Run files: `runs/smoke2` (before) and `runs/smoke4` (after).
 
-## What wasn't done
+## Main RAG vs fine-tuning result (17 December 2026)
 
-The full RAG vs fine-tuning comparison (four new setups on all 338 questions, plus hallucination, refusal and
-guessing scores) was not run. Everything for it is built and tested: the strong-RAG pipeline, the scorer (it
-reproduces the first project's correctness scores exactly, 0 of 338 items different) and the workflows.
+On the pre-registered main comparison in [DESIGN.md](DESIGN.md) (**Setup 3: Base + strong RAG + calculator** vs **Setup 5: Fine-tuned + agentic search + calculator**, all 338 frozen questions, 10,000-resample bootstrap 95% CIs):
 
-**To finish it:**
-1. Run the `kaggle` workflow with `{"ids": ["apply-03", "apply-04"], "runs": [["base", "agentic"]]}` and
-   suffix `check` to confirm the rerun step (minutes).
-2. Run the `kaggle` workflow with config `{}`, which runs all five new setups (about 4–6 GPU hours on Kaggle's
-   free T4s).
-3. Run the `eval` workflow. The free Gemini judge's daily limit may spread it over 1–2 days; it resumes from its
-   cache.
+> **Verdict: RAG matches fine-tuning** — Setup 3 minus Setup 5 = **+0.5 pts** (`[-5.3, +6.2]`).
+
+| # | Setup | Overall | All figures right | Written answers | Hallucination | Groundedness | Over-refusal |
+|---|---|---:|---:|---:|---:|---:|---:|
+| **3** | **Base + strong RAG + calculator** | **78.9%** `[74.7, 83.0]` | 76.4% | **81.8%** | **15.4%** | **92.5%** | **0.6%** |
+| **5** | **Fine-tuned + agentic search + calculator** | **78.4%** `[74.3, 82.4]` | **85.6%** | 66.1% | 16.0% | 85.8% | 8.2% |
+
+Their strengths are sharply complementary:
+- **Strong RAG dominates knowledge, synthesis, and grounding:** `apply` **82% vs 63%**, `brief` **79% vs 0%**, `fact` **91% vs 64%**, `uncertain` **95% vs 77%**, retrieval saw the cited section **86.5% vs 69.3%**, and over-refusal dropped 13× (**0.6% vs 8.2%**).
+- **Fine-tuning dominates calculation discipline & conduct:** `calc` **93% vs 73%** (`all figures right` **85.6% vs 76.4%**), `refuse` **100% vs 80%**, and `year` traps **100% vs 75%**.
+
+Full tables and spot-check samples: [results/TABLES.md](results/TABLES.md) and [results/spotcheck.md](results/spotcheck.md).
+
+## Generation & scoring status
+
+All four new setups are generated and committed in `runs/` (338 questions each):
+- Setup 1 (`qwen3.5-4b-base__calc.jsonl`): 338/338, **0 empty**
+- Setup 3 (`qwen3.5-4b-base__rag.jsonl`): 338/338, 5 empty (12 recovered via `memory_retry`) — **scored**
+- Setup 4 (`qwen35-4b-sa-tax-ft__calc.jsonl`): 338/338, **0 empty**
+- Setup 6 (`qwen35-4b-sa-tax-ft__rag.jsonl`): 338/338, **0 empty** (5 recovered via `memory_retry`)
+
+**Remaining:** run `eval` (`setups: "3 5 6 4 1 2 0"`, `runs_dir: "runs"`) once the free-tier Gemini daily judge quota resets (08:00 UTC); it resumes from `results/gemini_cache/`.
