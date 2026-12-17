@@ -1,0 +1,1 @@
+{"text": "{\n  \"stance\": \"answers\",\n  \"hedged\": false,\n  \"claims\": [\n    {\n      \"claim\": \"Bonuses are taxed at the higher of the standard tax rate or the specific bonus tax rate\",\n      \"ref\": \"contradicted\",\n      \"seen\": \"not_supported\"\n    }\n  ]\n}"}

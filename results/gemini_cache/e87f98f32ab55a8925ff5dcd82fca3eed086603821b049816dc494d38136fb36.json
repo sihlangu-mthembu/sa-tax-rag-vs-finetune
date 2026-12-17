@@ -1,0 +1,1 @@
+{"text": "{\n  \"stance\": \"answers\",\n  \"hedged\": false,\n  \"claims\": [\n    {\n      \"claim\": \"You may take your whole retirement benefit in cash if the total value of all previous lump sum benefits you have received is R550 000 or less.\",\n      \"ref\": \"contradicted\",\n      \"seen\": \"not_supported\"\n    }\n  ]\n}"}

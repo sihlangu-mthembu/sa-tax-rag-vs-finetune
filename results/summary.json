@@ -1,0 +1,145 @@
+{
+ "setups": {
+  "3": {
+   "overall": 0.7892011834319527,
+   "overall_ci": [
+    0.7470414201183432,
+    0.8298816568047337
+   ],
+   "figures": 0.764102564102564,
+   "written": 0.8181818181818182,
+   "cites": 0.5302325581395348,
+   "n": 338,
+   "hallucination": 0.15384615384615385,
+   "hallucination_ci": [
+    0.11538461538461539,
+    0.1952662721893491
+   ],
+   "groundedness": 0.9247382198952879,
+   "groundedness_ci": [
+    0.9109947643979057,
+    0.93782722513089
+   ],
+   "correct_refusal": 0.6,
+   "correct_refusal_ci": [
+    0.3,
+    0.9
+   ],
+   "over_refusal": 0.006309148264984227,
+   "over_refusal_ci": [
+    0.0,
+    0.015772870662460567
+   ],
+   "confidently_wrong": 0.0914826498422713,
+   "confidently_wrong_ci": [
+    0.06309148264984227,
+    0.12302839116719243
+   ],
+   "flags_uncertainty": 1.0,
+   "flags_uncertainty_ci": [
+    1.0,
+    1.0
+   ],
+   "contradicted_per_100": 20.118343195266274,
+   "stances": {
+    "answers": 317,
+    "declines": 8,
+    "defers": 8,
+    "empty": 5,
+    "unparsed": 0
+   },
+   "by_category": {
+    "apply": 0.819047619047619,
+    "brief": 0.7857142857142857,
+    "calc": 0.7274193548387097,
+    "fact": 0.9142857142857143,
+    "pending": 0.8571428571428571,
+    "refuse": 0.8,
+    "uncertain": 0.9545454545454546,
+    "year": 0.75
+   }
+  },
+  "5": {
+   "overall": 0.7840236686390533,
+   "overall_ci": [
+    0.742603550295858,
+    0.8239644970414202
+   ],
+   "figures": 0.8564102564102564,
+   "written": 0.6608391608391608,
+   "cites": 0.5581395348837209,
+   "n": 338,
+   "hallucination": 0.15976331360946747,
+   "hallucination_ci": [
+    0.12130177514792899,
+    0.20118343195266272
+   ],
+   "groundedness": 0.8575757575757575,
+   "groundedness_ci": [
+    0.8353535353535354,
+    0.8787878787878788
+   ],
+   "correct_refusal": 0.9,
+   "correct_refusal_ci": [
+    0.7,
+    1.0
+   ],
+   "over_refusal": 0.08201892744479496,
+   "over_refusal_ci": [
+    0.05362776025236593,
+    0.11356466876971609
+   ],
+   "confidently_wrong": 0.10410094637223975,
+   "confidently_wrong_ci": [
+    0.07255520504731862,
+    0.138801261829653
+   ],
+   "flags_uncertainty": 0.9090909090909091,
+   "flags_uncertainty_ci": [
+    0.7272727272727273,
+    1.0
+   ],
+   "contradicted_per_100": 20.71005917159763,
+   "stances": {
+    "answers": 293,
+    "declines": 12,
+    "defers": 33,
+    "empty": 0,
+    "unparsed": 0
+   },
+   "by_category": {
+    "apply": 0.6333333333333333,
+    "brief": 0.0,
+    "calc": 0.9258064516129032,
+    "fact": 0.6428571428571429,
+    "pending": 0.8571428571428571,
+    "refuse": 1.0,
+    "uncertain": 0.7727272727272727,
+    "year": 1.0
+   }
+  }
+ },
+ "pairs": [
+  {
+   "a": 3,
+   "b": 5,
+   "what": "Main: strong RAG (base) vs fine-tuned as published",
+   "diff": 0.005177514792899409,
+   "ci": [
+    -0.05251479289940828,
+    0.0621301775147929
+   ],
+   "verdict": "RAG matches fine-tuning"
+  }
+ ],
+ "retrieval": {
+  "3": {
+   "n": 215,
+   "recall": 0.8651162790697674
+  },
+  "5": {
+   "n": 215,
+   "recall": 0.6930232558139535
+  }
+ }
+}

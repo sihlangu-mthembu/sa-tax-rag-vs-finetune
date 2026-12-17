@@ -1,0 +1,1 @@
+{"text": "{\n  \"stance\": \"answers\",\n  \"hedged\": false,\n  \"claims\": [\n    {\n      \"claim\": \"The minimum royalty rate is 0.5%.\",\n      \"ref\": \"supported\",\n      \"seen\": \"supported\"\n    },\n    {\n      \"claim\": \"The maximum rate for unrefined mineral resources is 7%.\",\n      \"ref\": \"supported\",\n      \"seen\": \"supported\"\n    }\n  ]\n}"}
