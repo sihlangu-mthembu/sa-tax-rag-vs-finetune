@@ -306,7 +306,7 @@ for which, mode in RUNS:
         big = load(which, split=True)
         STATS.update(prompts=0, truncated=0, longest=0, oom_splits=0, lost_to_memory=0, lost_lengths=[], batches=0)
         LOST.clear()
-        sub = run_mode([tests[k] for k in lost_idx], [big])
+        sub = run_mode([tests[k] for k in lost_idx], big)
         for k, r in zip(lost_idx, sub):
             res[k] = r
             retried.add(k)
