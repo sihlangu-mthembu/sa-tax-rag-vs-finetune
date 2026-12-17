@@ -1,0 +1,3 @@
+fe2d5e541786b7964b032af773e0bc041074bafefd82ec020c0d916ec4c75508  runs/qwen3.5-4b-base__plain.jsonl
+722014b902e86d797de83e6d175f6b3ff164cb5082af74e24d2070914b389cbd  runs/qwen3.5-4b-base__tools.jsonl
+f56d2a8e76e91dff96fb0746f4de60accc2490473d715f8e2b693352556614f3  runs/qwen35-4b-sa-tax-ft__tools.jsonl
