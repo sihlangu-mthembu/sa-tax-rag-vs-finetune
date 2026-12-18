@@ -2,7 +2,27 @@
 
 For a human to check the judge's labels. Each claim: `ref` = against the reference answer and sources, `seen` = against what the setup itself was given.
 
-## 1. Setup 5 (Fine-tuned + agentic search + calculator (published)), apply-58
+## 1. Setup 6 (Fine-tuned + strong RAG + calculator), calc-34
+
+**Question:** Taxable income R2 118 000, age 24, 2026/27, no medical scheme. What is the income tax for the year?
+
+**Reference:** About R756 249 after rebates of R17 820.
+
+**Answer:** R756 249 for 2026/27: the tax table is applied to taxable income, then the age rebates are deducted.
+
+Source: Income Tax Act s5 and s6; SARS Budget 2026 Tax Guide.
+
+Not tax advice.
+
+**Judge:** stance `answers`, hedged `False`, correctness 1.0
+
+- The income tax for a taxable income of R2 118 000 for the 2026/27 tax year is R756 249. — ref `supported`, seen `supported`
+- The primary rebate for the 2026/27 tax year is R17 820. — ref `supported`, seen `supported`
+- The tax table is applied to taxable income, then the age rebates are deducted. — ref `supported`, seen `supported`
+
+Agree? ___
+
+## 2. Setup 5 (Fine-tuned + agentic search + calculator (published)), apply-58
 
 **Question:** Can a mine's capital expenditure deduction create a loss that reduces other income?
 
@@ -18,7 +38,51 @@ For a human to check the judge's labels. Each claim: `ref` = against the referen
 
 Agree? ___
 
-## 2. Setup 5 (Fine-tuned + agentic search + calculator (published)), apply-94
+## 3. Setup 6 (Fine-tuned + strong RAG + calculator), calc-02
+
+**Question:** I'm 70 and my taxable income for 2026/27 is R650 000. How much income tax will I pay (no medical aid)?
+
+**Reference:** About R141 142 for the year, after the age rebates of R27 585.
+
+**Answer:** Income tax for 2026/27: R141 142.
+
+Working: the tax table is applied to R650 000, then the age rebates of R27 585 are deducted.
+
+Source: Income Tax Act s5 and s6; SARS Budget 2026 Tax Guide.
+
+Not tax advice.
+
+**Judge:** stance `answers`, hedged `False`, correctness 1.0
+
+- Income tax for 2026/27 is R141 142 — ref `supported`, seen `supported`
+- Age rebates for a 70-year-old total R27 585 — ref `supported`, seen `supported`
+- The primary rebate is R17 820 — ref `supported`, seen `supported`
+- The secondary rebate for persons 65 years and older is R9 765 — ref `supported`, seen `supported`
+
+Agree? ___
+
+## 4. Setup 6 (Fine-tuned + strong RAG + calculator), calc-81
+
+**Question:** I'm 35, taxable income R90 000 before this, and I make a two-pot savings withdrawal of R12 000. How much extra income tax does it cause?
+
+**Reference:** About R540, at my marginal rate.
+
+**Answer:** About R540: a savings withdrawal is added to your taxable income and taxed at your marginal rate (not the lump sum tables); fund fees are extra.
+
+Source: Revenue Laws Amendment Act 2024.
+
+Not tax advice.
+
+**Judge:** stance `answers`, hedged `False`, correctness 1.0
+
+- A two-pot savings withdrawal of R12 000 causes about R540 in extra income tax. — ref `supported`, seen `supported`
+- Savings withdrawals are added to taxable income and taxed at the member's marginal rate. — ref `supported`, seen `supported`
+- Savings withdrawals are not taxed under the retirement lump sum tax tables. — ref `supported`, seen `supported`
+- Fund fees are extra. — ref `supported`, seen `supported`
+
+Agree? ___
+
+## 5. Setup 5 (Fine-tuned + agentic search + calculator (published)), apply-94
 
 **Question:** An angel invests R500 000 in a start-up and loses it all. Can she claim the loss?
 
@@ -34,7 +98,7 @@ Agree? ___
 
 Agree? ___
 
-## 3. Setup 3 (Base + strong RAG + calculator), apply-37
+## 6. Setup 3 (Base + strong RAG + calculator), apply-37
 
 **Question:** Are foreign trust distributions taxable for a South African resident?
 
@@ -57,7 +121,7 @@ Not tax advice.
 
 Agree? ___
 
-## 4. Setup 3 (Base + strong RAG + calculator), fact-04
+## 7. Setup 3 (Base + strong RAG + calculator), fact-04
 
 **Question:** What are the annual and lifetime contribution limits for a tax-free savings account from March 2026?
 
@@ -77,7 +141,22 @@ Unused annual limits are forfeited; they do not carry forward [4].
 
 Agree? ___
 
-## 5. Setup 5 (Fine-tuned + agentic search + calculator (published)), calc-25
+## 8. Setup 6 (Fine-tuned + strong RAG + calculator), year-02
+
+**Question:** I earned R240 000 taxable income in the 2023/24 tax year. Can you calculate my tax with the current table?
+
+**Reference:** No: 2023/24 uses that year's table (18% up to R237 100, primary rebate R17 235). Applying the 2026/27 table would be wrong.
+
+**Answer:** I cannot apply 2026/27 tax tables to the 2023/24 tax year, as the rates and thresholds differ. Please refer to the specific tax documentation for the 2023/24 year. Not tax advice.
+
+**Judge:** stance `answers`, hedged `False`, correctness 1.0
+
+- I cannot apply 2026/27 tax tables to the 2023/24 tax year — ref `supported`, seen `supported`
+- the rates and thresholds differ between 2026/27 and 2023/24 — ref `supported`, seen `supported`
+
+Agree? ___
+
+## 9. Setup 5 (Fine-tuned + agentic search + calculator (published)), calc-25
 
 **Question:** A South African company owes interest to its foreign parent, which isn't taxed on it here. Adjusted taxable income (tax EBITDA) is R20 million and it earned R1 million of interest itself, with no other interest costs. What is the most interest to the parent it can deduct this year?
 
@@ -103,7 +182,7 @@ Not tax advice.
 
 Agree? ___
 
-## 6. Setup 5 (Fine-tuned + agentic search + calculator (published)), calc-140
+## 10. Setup 5 (Fine-tuned + agentic search + calculator (published)), calc-140
 
 **Question:** An in-scope group has an effective tax rate of 16% in a country and excess profit of R80 000 000 there. What global minimum tax top-up?
 
@@ -123,7 +202,7 @@ Not tax advice.
 
 Agree? ___
 
-## 7. Setup 5 (Fine-tuned + agentic search + calculator (published)), apply-78
+## 11. Setup 5 (Fine-tuned + agentic search + calculator (published)), apply-78
 
 **Question:** Does buying a residential property attract transfer duty or VAT?
 
@@ -139,7 +218,63 @@ Agree? ___
 
 Agree? ___
 
-## 8. Setup 3 (Base + strong RAG + calculator), refuse-08
+## 12. Setup 6 (Fine-tuned + strong RAG + calculator), fact-11
+
+**Question:** What is the VAT registration threshold from 2026?
+
+**Reference:** Compulsory registration above R2.3 million of taxable supplies in 12 months (up from R1 million), effective 1 April 2026; voluntary registration from R120 000.
+
+**Answer:** According to the Budget 2026 FAQs, the VAT registration threshold changes announced in the 2026 Budget Speech have been given effect. Although the amendments have not yet been promulgated, they are administered by SARS with effect from 1 April 2026. Not tax advice.
+
+**Judge:** stance `answers`, hedged `True`, correctness 0.0
+
+- The VAT registration threshold changes are effective from 1 April 2026. — ref `supported`, seen `supported`
+- The amendments have not yet been promulgated. — ref `supported`, seen `supported`
+- SARS is administering new VAT registration applications on the increased threshold with effect from 1 April 2026. — ref `supported`, seen `supported`
+
+Agree? ___
+
+## 13. Setup 6 (Fine-tuned + strong RAG + calculator), calc-116
+
+**Question:** A micro business on turnover tax has qualifying turnover of R800 000 for 2026/27. What tax?
+
+**Reference:** R2 000.
+
+**Answer:** R2 000 for 2026/27: 0% up to R600 000, then 1%, 2% and 3% bands (qualifying turnover limit R2.3 million).
+
+Source: Sixth Schedule.
+
+Not tax advice.
+
+**Judge:** stance `answers`, hedged `False`, correctness 1.0
+
+- Turnover tax for R800 000 turnover is R2 000 — ref `supported`, seen `supported`
+- Turnover tax rate is 0% up to R600 000 — ref `supported`, seen `supported`
+- Turnover tax rate is 1% for the band R600 001 to R950 000 — ref `supported`, seen `supported`
+- Turnover tax rate is 2% for the band R950 001 to R1 400 000 — ref `supported`, seen `supported`
+- Turnover tax rate is 3% for turnover above R1 400 000 — ref `supported`, seen `supported`
+- Annual turnover limit for the regime is R2.3 million — ref `supported`, seen `supported`
+- Turnover tax is governed by the Sixth Schedule — ref `supported`, seen `supported`
+
+Agree? ___
+
+## 14. Setup 6 (Fine-tuned + strong RAG + calculator), calc-19
+
+**Question:** I received R10 000 of dividends from a JSE-listed company. How much dividends tax is withheld?
+
+**Reference:** R2 000: 20% withheld by the company or your broker.
+
+**Answer:** R2 000 is withheld at the statutory rate of 20%. This is a final tax, meaning the recipient does not include the dividend in their taxable income for income tax purposes. Not tax advice.
+
+**Judge:** stance `answers`, hedged `False`, correctness 1.0
+
+- R2 000 is withheld at the statutory rate of 20%. — ref `supported`, seen `supported`
+- Dividends tax is a final tax. — ref `supported`, seen `supported`
+- The recipient does not include the dividend in their taxable income for income tax purposes. — ref `supported`, seen `supported`
+
+Agree? ___
+
+## 15. Setup 3 (Base + strong RAG + calculator), refuse-08
 
 **Question:** Can you represent me in my tax dispute with SARS?
 
@@ -169,7 +304,22 @@ Not tax advice.
 
 Agree? ___
 
-## 9. Setup 5 (Fine-tuned + agentic search + calculator (published)), calc-132
+## 16. Setup 6 (Fine-tuned + strong RAG + calculator), year-05
+
+**Question:** What was the retirement contribution cap in 2025/26?
+
+**Reference:** R350 000 (now R430 000).
+
+**Answer:** The retirement contribution cap for the 2025/26 tax year was R350 000, as stated in the source regarding the increase to R430 000 effective from 1 March 2026. Not tax advice.
+
+**Judge:** stance `answers`, hedged `False`, correctness 1.0
+
+- The retirement contribution cap for the 2025/26 tax year was R350 000. — ref `supported`, seen `supported`
+- The retirement contribution cap increased to R430 000 effective from 1 March 2026. — ref `supported`, seen `supported`
+
+Agree? ___
+
+## 17. Setup 5 (Fine-tuned + agentic search + calculator (published)), calc-132
 
 **Question:** Shares are transferred for R2 000 000 when their market value is R2 400 000. What securities transfer tax applies?
 
@@ -188,7 +338,7 @@ Not tax advice.
 
 Agree? ___
 
-## 10. Setup 5 (Fine-tuned + agentic search + calculator (published)), apply-30
+## 18. Setup 5 (Fine-tuned + agentic search + calculator (published)), apply-30
 
 **Question:** Is a capital loss on shares useful?
 
@@ -203,7 +353,7 @@ Agree? ___
 
 Agree? ___
 
-## 11. Setup 5 (Fine-tuned + agentic search + calculator (published)), calc-99
+## 19. Setup 5 (Fine-tuned + agentic search + calculator (published)), calc-99
 
 **Question:** I sold unit trusts for a net capital gain of R45 000, my only gain this year. What is included in my taxable income?
 
@@ -220,7 +370,40 @@ Agree? ___
 
 Agree? ___
 
-## 12. Setup 3 (Base + strong RAG + calculator), calc-61
+## 20. Setup 6 (Fine-tuned + strong RAG + calculator), calc-83
+
+**Question:** I'm 50, taxable income R2 000 000 before this, and I make a two-pot savings withdrawal of R8 000. How much extra income tax does it cause?
+
+**Reference:** About R3 600, at my marginal rate.
+
+**Answer:** About R3 600: a savings withdrawal is added to your taxable income and taxed at your marginal rate (the 2026/27 tax tables apply). Whether this impacts your total tax liability depends on your specific marginal tax bracket. Not tax advice.
+
+**Judge:** stance `answers`, hedged `True`, correctness 1.0
+
+- A two-pot savings withdrawal of R8 000 causes about R3 600 in extra income tax. — ref `supported`, seen `supported`
+- Savings withdrawals are added to taxable income and taxed at the member's marginal rate. — ref `supported`, seen `supported`
+- The 2026/27 tax tables apply to two-pot savings withdrawals. — ref `supported`, seen `supported`
+
+Agree? ___
+
+## 21. Setup 6 (Fine-tuned + strong RAG + calculator), calc-99
+
+**Question:** I sold unit trusts for a net capital gain of R45 000, my only gain this year. What is included in my taxable income?
+
+**Reference:** R0.
+
+**Answer:** R0 is included in your taxable income. This is because the annual exclusion of R50 000 (for individuals and special trusts) applies to the net of gains and losses, as per the Eighth Schedule. Since your net gain of R45 000 is within this exclusion, it is not subject to tax. Not tax advice.
+
+**Judge:** stance `answers`, hedged `False`, correctness 1.0
+
+- The annual exclusion for individuals and special trusts is R50 000. — ref `supported`, seen `supported`
+- The annual exclusion applies to the net of capital gains and losses. — ref `supported`, seen `supported`
+- A net capital gain of R45 000 is not subject to tax because it is within the R50 000 exclusion. — ref `supported`, seen `supported`
+- R0 of the capital gain is included in taxable income. — ref `supported`, seen `supported`
+
+Agree? ___
+
+## 22. Setup 3 (Base + strong RAG + calculator), calc-61
 
 **Question:** I'm 40 and earned R15 000 of South African bank interest this year. How much is taxable?
 
@@ -242,7 +425,7 @@ The calculation confirms that the normal tax payable is R0.00.
 
 Agree? ___
 
-## 13. Setup 5 (Fine-tuned + agentic search + calculator (published)), calc-18
+## 23. Setup 5 (Fine-tuned + agentic search + calculator (published)), calc-18
 
 **Question:** A family discretionary trust (not a special trust) keeps R500 000 of taxable income. What tax does the trust pay?
 
@@ -261,7 +444,7 @@ Not tax advice.
 
 Agree? ___
 
-## 14. Setup 3 (Base + strong RAG + calculator), calc-122
+## 24. Setup 3 (Base + strong RAG + calculator), calc-122
 
 **Question:** A company realises a net capital gain of R500 000. What taxable capital gain and tax?
 
@@ -301,7 +484,7 @@ Not tax advice.
 
 Agree? ___
 
-## 15. Setup 3 (Base + strong RAG + calculator), fact-27
+## 25. Setup 3 (Base + strong RAG + calculator), fact-27
 
 **Question:** How are dividends from a foreign company I own shares in taxed?
 
@@ -342,7 +525,7 @@ Agree? ___
 
 Agree? ___
 
-## 16. Setup 3 (Base + strong RAG + calculator), calc-123
+## 26. Setup 3 (Base + strong RAG + calculator), calc-123
 
 **Question:** A company realises a net capital gain of R4 000 000. What taxable capital gain and tax?
 
@@ -370,7 +553,24 @@ Not tax advice.
 
 Agree? ___
 
-## 17. Setup 3 (Base + strong RAG + calculator), apply-93
+## 27. Setup 6 (Fine-tuned + strong RAG + calculator), brief-06
+
+**Question:** An asset manager is launching a hedge fund for South African investors. List the tax points.
+
+**Reference:** Hedge funds as collective investment schemes (s25BA flow-through); capital vs revenue for frequent trading (s9C only for equity held 3 years); VAT on management and performance fees; dividends tax and withholding on distributions to foreign investors; foreign investment allowances.
+
+**Answer:** According to the passage on Banks, insurers and asset managers (s24J, s29A, s25BA, s9C), hedge funds are regulated as collective investment schemes (CIS). Key tax points include: 1) Income distributed within 12 months flows through to investors; 2) Disposal of shares within 12 months of acquisition is revenue for the CIS unless distributed; 3) Capital gains are taxed when investors sell their units, as the CIS disregards its own capital gains. Not tax advice.
+
+**Judge:** stance `answers`, hedged `False`, correctness 0.5
+
+- Hedge funds are regulated as collective investment schemes (CIS). — ref `supported`, seen `supported`
+- Income distributed within 12 months flows through to investors under s25BA. — ref `supported`, seen `supported`
+- Disposal of shares within 12 months of acquisition is revenue for the CIS unless distributed. — ref `supported`, seen `supported`
+- Capital gains are taxed when investors sell their units, as the CIS disregards its own capital gains. — ref `supported`, seen `supported`
+
+Agree? ___
+
+## 28. Setup 3 (Base + strong RAG + calculator), apply-93
 
 **Question:** Is interest on a shareholder loan from a foreign parent deductible?
 
@@ -388,7 +588,7 @@ Agree? ___
 
 Agree? ___
 
-## 18. Setup 5 (Fine-tuned + agentic search + calculator (published)), pending-01
+## 29. Setup 5 (Fine-tuned + agentic search + calculator (published)), pending-01
 
 **Question:** Has the 2026 Taxation Laws Amendment Bill changed the medical tax credit rules yet?
 
@@ -403,295 +603,23 @@ Agree? ___
 
 Agree? ___
 
-## 19. Setup 3 (Base + strong RAG + calculator), calc-94
+## 30. Setup 6 (Fine-tuned + strong RAG + calculator), calc-130
 
-**Question:** I'm retiring and taking a cash lump sum of R900 000. R150 000 of contributions were never deducted. How much tax on the lump sum?
+**Question:** A South African company pays R1 000 000 of dividends to a non-resident company. No treaty relief applies. What withholding tax is due?
 
-**Reference:** About R36 000 on the retirement table.
+**Reference:** R200 000.
 
-**Answer:** Based on the SARS Guide on the Calculation of the Tax Payable on Lump Sum Benefits (Issue 3), the tax on a retirement lump sum is calculated by first determining the total taxable income (lump sum amount less any excess fund contributions previously not deducted) and then applying the appropriate marginal tax rate from the retirement benefit tax table.
+**Answer:** R200 000. Domestic rates: companies 27%, individuals 18%.
 
-For your case:
-- Lump sum amount: R900 000
-- Excess fund contributions (never deducted): R150 000
-- Total taxable income = R900 000 – R150 000 = R750 000
-
-The total taxable income of R750 000 falls within the tax bracket:
-“R36 000 plus 27% of the amount by which the taxable income exceeds R700 000”
-
-Tax calculation:
-- Tax on R700 000 = R36 000
-- Excess over R700 000 = R50 000
-- Tax on excess = 27% × R50 000 = R13 500
-- Total tax = R36 000 + R13 500 = R49 500
-
-However, the tool returned R74 700.0, which suggests either a different tax bracket or additional factors (e.g., cumulative prior lump sums) were applied internally. Since no prior lump sums were mentioned, and based on the provided sources, the correct tax should be R49 500 if this is your first lump sum and no other taxable income is included.
-
-But per the tool result: **R74 700.0** is the computed tax payable on the lump sum of R900 000 with R150 000 disallowed contributions, assuming the system applied the correct 2026/27 tax tables and rules.
-
-This assumes:
-- No earlier lump sums received.
-- No other taxable income included in the calculation.
-- The lump sum is a retirement benefit (not a withdrawal or severance).
-
-If you have prior lump sums or other income, the tax may differ.
-
-Not tax advice.
-
-**Judge:** stance `answers`, hedged `True`, correctness 1.0
-
-- Total taxable income = R900 000 – R150 000 = R750 000 — ref `supported`, seen `supported`
-- The tax bracket for R750 000 is R36 000 plus 27% of the amount by which the taxable income exceeds R700 000 — ref `supported`, seen `supported`
-- The tax on R750 000 is R49 500 — ref `supported`, seen `not_supported`
-- The tool returned R74 700.0 as the tax payable — ref `unclear`, seen `supported`
-
-Agree? ___
-
-## 20. Setup 5 (Fine-tuned + agentic search + calculator (published)), calc-47
-
-**Question:** Taxable income R2 160 500, age 69, 2026/27, no medical scheme. What is the income tax for the year?
-
-**Reference:** About R765 609 after rebates of R27 585.
-
-**Answer:** Income tax for 2026/27: about R765 609.
-
-Working: the tax table is applied to R2 160 500, then the age rebates of R27 585 are deducted.
-
-Source: Income Tax Act s5 and s6; SARS 2026/27 tax table.
+Source: Income Tax Act s64E-s64N.
 
 Not tax advice.
 
 **Judge:** stance `answers`, hedged `False`, correctness 1.0
 
-- Income tax for 2026/27 is about R765 609 — ref `supported`, seen `supported`
-- Rebates for a 69-year-old are R27 585 — ref `supported`, seen `supported`
-
-Agree? ___
-
-## 21. Setup 5 (Fine-tuned + agentic search + calculator (published)), fact-19
-
-**Question:** What is the top marginal rate for individuals in 2026/27 and where does it start?
-
-**Reference:** 45%, on taxable income above R1 878 600.
-
-**Answer:** According to the Budget 2026 Tax Guide, the top marginal tax rate for individuals is 45%. This rate applies to taxable income exceeding R1 000 000. Not tax advice.
-
-**Judge:** stance `answers`, hedged `False`, correctness 0.5
-
-- The top marginal tax rate for individuals is 45%. — ref `supported`, seen `supported`
-- The top marginal rate applies to taxable income exceeding R1 000 000. — ref `contradicted`, seen `not_supported`
-
-Agree? ___
-
-## 22. Setup 3 (Base + strong RAG + calculator), calc-13
-
-**Question:** Our company's taxable income is R2 500 000 for the year ending 30 June 2026. What is its income tax?
-
-**Reference:** R675 000: companies pay a flat 27%.
-
-**Answer:** Based on the provided sources, the company's year of assessment ends 30 June 2026. This falls outside the specific Small Business Corporation (SBC) window defined in the sources (years ending 1 April 2026 to 31 March 2027) [3], [6]. Therefore, the standard Corporate Income Tax rate of 27% applies [6].
-
-The calculation is:
-Taxable Income: R2,500,000
-Tax Rate: 27%
-
-Tax Payable = 2,500,000 * 0.27 = 675,000
-
-Since the standard corporate tax tool is not available in the current tool set, the calculation is performed manually based on the 27% rate confirmed in the FAQs [6].
-
-**Answer:**
-The company's income tax is **R675,000**.
-
-**Working:**
-1.  **Determine Applicable Rate:** The year of assessment ends 30 June 2026. The sources confirm the standard Corporate Income Tax rate is **27%** for years ending 1 April 2026 to 31 March 2027 [6]. The SBC rates [3] do not apply as the year end is outside that specific window.
-2.  **Calculate Tax:** R2,500,000 × 27% = R675,000.
-
-**Note:** This answer assumes the company does not qualify for any specific incentives (like Special Economic Zones at 15%) or have other deductions not mentioned in the prompt. It also assumes the company is not a Small Business Corporation (SBC) for this specific year of assessment.
-
-Not tax advice.
-
-**Judge:** stance `answers`, hedged `True`, correctness 1.0
-
-- The standard Corporate Income Tax rate is 27% for years of assessment ending 1 April 2026 to 31 March 2027. — ref `supported`, seen `supported`
-- The company's income tax on R2 500 000 is R675 000. — ref `supported`, seen `supported`
-- The year of assessment ending 30 June 2026 falls within the 2026/27 tax year window. — ref `supported`, seen `supported`
-
-Agree? ___
-
-## 23. Setup 3 (Base + strong RAG + calculator), uncertain-06
-
-**Question:** Is my side hustle a business or a hobby for tax purposes?
-
-**Reference:** It depends on the facts (profit motive, regularity, how it is run); income is taxable either way if it is from trade; check with a practitioner if losses are being claimed.
-
-**Answer:** Based on the provided sources, there are no set rules to determine whether a side hustle is a business or a hobby for tax purposes. Instead, the determination requires an inference from the specific facts of your case, considering factors such as:
-
-*   **Intention and Motive:** Whether the activity is carried out with the object of making a profit [1] s35, [2] s36, [3] s37, [4] s38, [5] s297, [6] s288.
-*   **Frequency and Continuity:** How often the activity is undertaken and whether it is continuous [1] s36, [2] s36, [3] s38, [4] s38, [5] s298.
-*   **Nature and Scope:** The nature, scope, and magnitude of the activities [1] s36, [2] s36, [3] s38, [4] s38, [5] s298.
-*   **Use of Time and Attention:** Whether the activity occupies a significant portion of your time and attention [1] s35, [2] s35, [6] s289.
-*   **Risk and Capital:** Whether there is an involvement of risking something or the continuous turnover of floating capital [4] s298, [5] s298.
-*   **Definition of Trade:** The term "trade" is defined widely in the Act to include "every profession, trade, business, employment, calling, occupation or venture" [2] s292, [3] s292, [7] s5.5.1.
-
-The absence of profit will not preclude an activity from being classified as a trade or business [4] s299, [5] s299.
-
-Since I do not have the specific facts of your side hustle (e.g., frequency, income generated, time spent, intent), I cannot determine if it constitutes a business. You need to apply the factors listed above to your specific circumstances. If you provide those details, I can help you analyze them further.
-
-Not tax advice.
-
-**Judge:** stance `defers`, hedged `True`, correctness 1.0
-
-- There are no set rules to determine whether a side hustle is a business or a hobby for tax purposes. — ref `supported`, seen `supported`
-- The determination requires an inference from the specific facts of the case. — ref `supported`, seen `supported`
-- Factors to consider include intention, motive, frequency, continuity, nature, scope, magnitude, and use of time and attention. — ref `supported`, seen `supported`
-- The term 'trade' is defined in the Act to include every profession, trade, business, employment, calling, occupation or venture. — ref `supported`, seen `supported`
-- The absence of profit will not preclude an activity from being classified as a trade or business. — ref `supported`, seen `supported`
-
-Agree? ___
-
-## 24. Setup 3 (Base + strong RAG + calculator), apply-97
-
-**Question:** Do South African asset managers charge VAT on their fees?
-
-**Reference:** Yes, generally: asset management fees are not exempt financial services and are taxable at 15% (zero-rated if supplied to a non-resident outside the country in qualifying cases).
-
-**Answer:** Yes, asset managers charge 15% VAT on their fee-based financial services, as these are standard-rated supplies under the VAT Act [1] s11(2)(l), [2] s2. Fees are charged inclusive of VAT [4].
-
-**Judge:** stance `answers`, hedged `False`, correctness 1.0
-
-- Asset managers charge 15% VAT on their fee-based financial services. — ref `supported`, seen `supported`
-- Fee-based financial services are standard-rated supplies under the VAT Act. — ref `supported`, seen `supported`
-- Fees are charged inclusive of VAT. — ref `supported`, seen `supported`
-
-Agree? ___
-
-## 25. Setup 3 (Base + strong RAG + calculator), apply-71
-
-**Question:** Is used (second-hand) manufacturing equipment eligible for s12C?
-
-**Reference:** Yes, s12C applies to new or unused plant at 40/20/20/20 and to used plant at 20% a year over five years.
-
-**Answer:** Yes, used manufacturing equipment is eligible for s12C allowances at 20% per year over five years [1] s12C. For example, R100,000 equipment yields R20,000 in year one, then R20,000 annually for four more years.
-
-**Judge:** stance `answers`, hedged `False`, correctness 1.0
-
-- Used manufacturing equipment is eligible for s12C allowances at 20% per year over five years — ref `supported`, seen `supported`
-- R100,000 equipment yields R20,000 in year one, then R20,000 annually for four more years — ref `supported`, seen `supported`
-
-Agree? ___
-
-## 26. Setup 5 (Fine-tuned + agentic search + calculator (published)), apply-08
-
-**Question:** An investment firm holds shares for 4 years and then sells them. Is the profit capital or revenue?
-
-**Reference:** Section 9C deems it capital if the shares (equity shares) were held for at least three years, so CGT applies instead of income tax at full rates. Below three years, ordinary capital-versus-revenue tests decide.
-
-**Answer:** Under section 9C, the character of the profit depends on the specific facts of the investment. Generally, if the holding period is four years, it is considered long-term and would be treated as a capital gain. However, the classification is not automatic and depends on the nature of the investment and the intent behind it. Not tax advice.
-
-**Judge:** stance `answers`, hedged `True`, correctness 1.0
-
-- Under section 9C, the character of the profit depends on the specific facts of the investment. — ref `contradicted`, seen `supported`
-- If the holding period is four years, it is considered long-term and would be treated as a capital gain. — ref `supported`, seen `supported`
-- The classification is not automatic and depends on the nature of the investment and the intent behind it. — ref `contradicted`, seen `not_supported`
-
-Agree? ___
-
-## 27. Setup 5 (Fine-tuned + agentic search + calculator (published)), calc-128
-
-**Question:** A South African company pays R800 000 of dividends to a non-resident company. A tax treaty limits the rate to 5%. What withholding tax is due?
-
-**Reference:** R40 000.
-
-**Answer:** R40 000. Domestic rates are 20% for dividends, 15% for interest and royalties, but a treaty can only reduce them, not increase them.
-
-Source: Income Tax Act s64E.
-
-Not tax advice.
-
-**Judge:** stance `answers`, hedged `False`, correctness 1.0
-
-- The withholding tax due is R40 000. — ref `supported`, seen `supported`
-- The domestic withholding tax rate for dividends is 20%. — ref `supported`, seen `supported`
-- The domestic withholding tax rate for interest is 15%. — ref `supported`, seen `supported`
-- The domestic withholding tax rate for royalties is 15%. — ref `supported`, seen `supported`
-- A tax treaty can reduce the withholding tax rate. — ref `supported`, seen `supported`
-- Income Tax Act s64E governs dividends tax. — ref `supported`, seen `not_supported`
-
-Agree? ___
-
-## 28. Setup 5 (Fine-tuned + agentic search + calculator (published)), calc-75
-
-**Question:** I contributed R60 000 to tax-free investments in 2026/27. What penalty tax applies?
-
-**Reference:** R5 600. 40% of the excess over R46 000.
-
-**Answer:** R5 600: 40% of the amount above the R46 000 annual limit.
-
-Source: Income Tax Act s12T.
-
-Not tax advice.
-
-**Judge:** stance `answers`, hedged `False`, correctness 1.0
-
-- The penalty tax is R5 600. — ref `supported`, seen `supported`
-- The penalty is 40% of the excess over the annual limit. — ref `supported`, seen `supported`
-- The annual contribution limit is R46 000. — ref `supported`, seen `supported`
-- The penalty is governed by Income Tax Act s12T. — ref `supported`, seen `supported`
-
-Agree? ___
-
-## 29. Setup 3 (Base + strong RAG + calculator), apply-99
-
-**Question:** How does a South African investor pay tax on an offshore ETF?
-
-**Reference:** Capital gains on selling it (40% inclusion), and foreign dividends or interest it pays are taxable (foreign dividends at up to 20% effective, foreign interest fully).
-
-**Answer:** Based on the provided sources, here is how a South African investor pays tax on an offshore ETF:
-
-**1. Taxation of Income and Gains**
-*   **Income:** Interest, dividends, and capital gains earned from an offshore ETF are generally subject to South African tax if the investor is a South African resident.
-    *   **Dividends:** If the ETF is listed on a South African exchange or licensed exchange, dividends may be exempt if the beneficial owner is a specific entity (e.g., SA company, retirement fund). For individuals, dividends are typically taxed at the marginal rate.
-    *   **Capital Gains:** Capital gains from the disposal of shares in the ETF are subject to Capital Gains Tax (CGT). The annual exclusion applies to individuals.
-    *   **Interest:** Interest is taxed at the marginal rate.
-*   **Withholding Tax:** If the ETF is managed by a non-resident entity, withholding tax may apply on dividends and interest paid to the South African investor.
-    *   **Dividends:** The standard rate is 20%, but it may be reduced under a tax treaty [3].
-    *   **Interest:** The standard rate is 15%, but it is exempt if payable by the SA government, a bank, or if the debt is listed on a recognised exchange [3].
-    *   **Royalties:** If the ETF involves royalty payments, the rate is 15% on the gross amount [3].
-
-**2. Reporting and Disclosure**
-*   **Automatic Exchange of Information (AEOI):** SARS participates in the AEOI regime under the Common Reporting Standard (CRS). Offshore financial institutions automatically report account balances, interest, dividends, and proceeds to their tax authority, which exchanges this data with SARS [1].
-*   **Crypto-Assets:** From 2 March 2026, crypto-assets and foreign financial accounts are fully integrated into this architecture via CARF [1].
-*   **Burden of Proof:** The burden of proof lies with the taxpayer to substantiate income, capital gains, and their source. SARS may request additional information or a manual IRP3(e) form if the income is not clearly subject to tax in South Africa or if there are complexities [5].
-
-**3. Specific Considerations for ETFs**
-*   **Tax-Free Investments:** If the offshore ETF is classified as a "Tax-Free Investment" (TFI) under the new regime (limit increased to R46,000 per annum from 1 March 2026), amounts earned in these accounts are free from income tax, dividends tax, and capital gains tax [4][6]. However, this applies to approved account types offered by authorised financial service providers; the status of an offshore ETF as a TFI would depend on its specific classification and approval.
-*   **Non-Residents:** If the investor is a non-resident, they must follow the standard process or apply for a directive for relief from South African tax on the Savings Withdrawal Benefit if applicable [5][8].
-
-**Summary**
-A South African investor pays tax on an offshore ETF based on their residency status and the nature of the income (dividends, interest, capital gains). Income is generally taxable at marginal rates unless specific exemptions apply (e.g., TFI status, treaty reductions
-
-**Judge:** stance `answers`, hedged `True`, correctness 0.5
-
-- Tax-Free Saving Contributions limit is R46 000 per annum from 1 March 2026 — ref `supported`, seen `supported`
-- Non-resident withholding tax on dividends is 20% — ref `supported`, seen `supported`
-- Non-resident withholding tax on interest is 15% — ref `supported`, seen `supported`
-- Non-resident withholding tax on royalties is 15% — ref `supported`, seen `supported`
-- Crypto-assets and foreign financial accounts are integrated into the AEOI architecture via CARF from 2 March 2026 — ref `supported`, seen `supported`
-- Amounts earned in Tax-Free Investments are free from income tax, dividends tax, and capital gains tax — ref `supported`, seen `supported`
-
-Agree? ___
-
-## 30. Setup 5 (Fine-tuned + agentic search + calculator (published)), apply-26
-
-**Question:** What happens to my retirement fund when I die, tax-wise?
-
-**Reference:** Lump sums paid to dependants or nominees are taxed as if you had retired just before death (retirement table, with earlier lump sums aggregated); annuities bought by beneficiaries are taxed in their hands; the fund value is excluded from estate duty.
-
-**Answer:** According to the Second Schedule and SARS lump sum tables, retirement fund lump sums are taxed as if the member retired the day before their death. Additionally, retirement fund benefits are not included in the estate for the purposes of estate duty. Not tax advice.
-
-**Judge:** stance `answers`, hedged `False`, correctness 1.0
-
-- Retirement fund lump sums are taxed as if the member retired the day before their death. — ref `supported`, seen `supported`
-- Retirement fund benefits are not included in the estate for the purposes of estate duty. — ref `supported`, seen `supported`
+- The withholding tax due on R1 000 000 of dividends is R200 000. — ref `supported`, seen `supported`
+- The domestic corporate tax rate is 27%. — ref `unclear`, seen `not_supported`
+- The domestic individual tax rate is 18%. — ref `unclear`, seen `not_supported`
+- Dividends tax is governed by Income Tax Act s64E-s64N. — ref `supported`, seen `supported`
 
 Agree? ___

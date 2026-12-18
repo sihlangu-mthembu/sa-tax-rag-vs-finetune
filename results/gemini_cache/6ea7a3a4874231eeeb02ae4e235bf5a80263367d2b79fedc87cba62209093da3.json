@@ -1,0 +1,1 @@
+{"text": "{\n  \"stance\": \"answers\",\n  \"hedged\": false,\n  \"claims\": [\n    {\n      \"claim\": \"The standard VAT rate is 15%\",\n      \"ref\": \"supported\",\n      \"seen\": \"supported\"\n    },\n    {\n      \"claim\": \"VAT Act 89 of 1991, sections 7, 9, 11, 12, and 23\",\n      \"ref\": \"supported\",\n      \"seen\": \"supported\"\n    }\n  ]\n}"}

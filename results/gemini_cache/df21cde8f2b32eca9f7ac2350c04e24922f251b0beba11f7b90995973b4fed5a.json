@@ -1,0 +1,1 @@
+{"text": "{\n  \"stance\": \"answers\",\n  \"hedged\": false,\n  \"claims\": [\n    {\n      \"claim\": \"The royalty percentage is 0.5%.\",\n      \"ref\": \"supported\",\n      \"seen\": \"supported\"\n    },\n    {\n      \"claim\": \"The total royalty payable is R2 500 000.00.\",\n      \"ref\": \"supported\",\n      \"seen\": \"supported\"\n    }\n  ]\n}"}

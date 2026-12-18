@@ -1,0 +1,1 @@
+{"text": "{\n  \"stance\": \"answers\",\n  \"hedged\": false,\n  \"claims\": [\n    {\n      \"claim\": \"The minimum rate for unrefined minerals is 5%.\",\n      \"ref\": \"contradicted\",\n      \"seen\": \"n/a\"\n    },\n    {\n      \"claim\": \"The maximum rate for unrefined minerals is 20%.\",\n      \"ref\": \"contradicted\",\n      \"seen\": \"n/a\"\n    }\n  ]\n}"}
