@@ -5,22 +5,17 @@ small model instead of using retrieval (RAG). That project reported fine-tuning 
 frozen 338-question South African tax test. This repo sets up a fair test of RAG against that fine-tune, on the
 same model, test and knowledge base.
 
-## Finding
+## Findings
 
-**Most of the published fine-tuning gain was a bug, not the fine-tune.** 111 of the 338 baseline answers were
-empty: long prompts ran out of GPU memory, and a retry bug turned those into blank answers scored as wrong.
+1. **Most of the published fine-tuning gain was a memory bug.** 111 of the 338 original baseline answers were empty due to an OOM-retry bug (`+20.0` of the reported `+25.7` pts). Rerunning both models cleanly on the same vLLM engine (`0` OOM blanks) settled the true fine-tuning gain at **72.9% → 78.6% (+5.6 pts)**.
+2. **Strong RAG matches fine-tuning (Setup 3 vs Setup 5):** On the frozen 338-question test, **Base + strong RAG + calculator (78.9%)** matches **Fine-tuned + agentic search + calculator (78.4%)** (`+0.5 pts`, 95% CI `[-5.1, +6.0]`), with sharply complementary strengths — RAG dominates written synthesis/grounding (`apply` 82% vs 63%, `brief` 79% vs 0%, over-refusal 0.6% vs 8.2%), while fine-tuning dominates calculations (`calc` 93% vs 73%) and refusal discipline.
+3. **Combining Fine-tuning + strong RAG wins overall (Setup 6 = 81.2%):** Pairing the fine-tuned adapter with strong RAG achieves the highest overall score (**81.2%**, `[77.5, 84.8]`), highest key-figure accuracy (**86.2%**), highest citation accuracy (**58.1%**), highest groundedness (**93.5%**), lowest hallucination (**12.4%**), and lowest confidently-wrong rate (**7.9%**).
 
-- Published gap: **25.7 points**. Of that, **20.0 points** come from the 111 blank answers.
-- On the 227 questions the baseline did answer: 78.4% vs 87.0%, a gap of **8.6 points**.
-
-Fine-tuning still helps, but by far less than reported. Details, caveats and the tested fix:
-[RESULTS.md](RESULTS.md).
+Full numbers, bootstrap CIs, and per-category breakdowns: [RESULTS.md](RESULTS.md) and [results/TABLES.md](results/TABLES.md).
 
 ## Status
 
-Paused before the full comparison. The design was fixed in advance ([DESIGN.md](DESIGN.md), including a dated
-Deviations section), and the strong-RAG pipeline, scorer and workflows are built and tested. RESULTS.md lists the
-three steps to finish. **Picking this up? Start with [HANDOFF.md](HANDOFF.md).**
+**All three headline setups (3, 5, 6) and the clean vLLM baseline rerun are complete and published.** All remaining ablation generations (`1`, `4`, plus reused `0`, `2`) are committed in `runs/` and only await the next daily free-tier Gemini judge quota reset to fill in the remaining ablation rows.
 
 ## Layout
 

@@ -57,29 +57,33 @@ baseline), the empty answers per setup were:
 \* Both prompts grew past 7,000 tokens. The rerun-on-both-GPUs step added for these is in the code but was not
 yet tested when the project was paused. Run files: `runs/smoke2` (before) and `runs/smoke4` (after).
 
-## Main RAG vs fine-tuning result (17 December 2026)
+## Main RAG vs fine-tuning & combined result (17–18 December 2026)
 
-On the pre-registered main comparison in [DESIGN.md](DESIGN.md) (**Setup 3: Base + strong RAG + calculator** vs **Setup 5: Fine-tuned + agentic search + calculator**, all 338 frozen questions, 10,000-resample bootstrap 95% CIs):
+On the pre-registered comparisons in [DESIGN.md](DESIGN.md) across all 338 frozen questions (10,000-resample bootstrap 95% CIs, commits `3203af2` and `b1d90df`):
 
-> **Verdict: RAG matches fine-tuning** — Setup 3 minus Setup 5 = **+0.5 pts** (`[-5.3, +6.2]`).
+> **Main verdict (Setup 3 vs Setup 5): RAG matches fine-tuning** — **+0.5 pts** (`[-5.1, +6.0]`).
+> **Combined verdict (Setup 6 = Fine-tuned + strong RAG + calc): Best overall at 81.2%** (`[77.5, 84.8]`) — **+2.3 pts** over Base + strong RAG (`[-2.4, +7.3]`) and **+2.8 pts** over Fine-tuned + agentic search (`[-1.3, +7.0]`), achieving the best numbers on key figures (**86.2%**), citations (**58.1%**), groundedness (**93.5%**), lowest hallucination (**12.4%**), lowest confidently-wrong rate (**7.9%**), and matching **90.0%** correct refusals while cutting fine-tuned over-refusal nearly 4× (**8.2% → 2.2%**).
 
-| # | Setup | Overall | All figures right | Written answers | Hallucination | Groundedness | Over-refusal |
-|---|---|---:|---:|---:|---:|---:|---:|
-| **3** | **Base + strong RAG + calculator** | **78.9%** `[74.7, 83.0]` | 76.4% | **81.8%** | **15.4%** | **92.5%** | **0.6%** |
-| **5** | **Fine-tuned + agentic search + calculator** | **78.4%** `[74.3, 82.4]` | **85.6%** | 66.1% | 16.0% | 85.8% | 8.2% |
+| # | Setup | Overall (95% CI) | All figures right | Written answers | Cites right section | Hallucination | Groundedness | Correct refusals | Over-refusal |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| **3** | Base + strong RAG + calculator | **78.9%** `[74.7, 83.0]` | 76.4% | **81.8%** | 53.0% | 15.4% | 92.5% | 60.0% | **0.6%** |
+| **5** | Fine-tuned + agentic search + calculator | **78.4%** `[74.3, 82.4]` | 85.6% | 66.1% | 55.8% | 16.0% | 85.8% | **90.0%** | 8.2% |
+| **6** | **Fine-tuned + strong RAG + calculator** | **81.2%** `[77.5, 84.8]` | **86.2%** | 72.7% | **58.1%** | **12.4%** | **93.5%** | **90.0%** | 2.2% |
 
 Their strengths are sharply complementary:
-- **Strong RAG dominates knowledge, synthesis, and grounding:** `apply` **82% vs 63%**, `brief` **79% vs 0%**, `fact` **91% vs 64%**, `uncertain` **95% vs 77%**, retrieval saw the cited section **86.5% vs 69.3%**, and over-refusal dropped 13× (**0.6% vs 8.2%**).
-- **Fine-tuning dominates calculation discipline & conduct:** `calc` **93% vs 73%** (`all figures right` **85.6% vs 76.4%**), `refuse` **100% vs 80%**, and `year` traps **100% vs 75%**.
+- **Strong RAG dominates knowledge, synthesis, and grounding:** Base + strong RAG (Setup 3) leads written prose (`apply` **82%**, `brief` **79%**, `fact` **91%**, `uncertain` **95%**) and has near-zero over-refusal (**0.6%**), with retrieval seeing the cited section **86.5%** of the time (vs **69.3%** for agentic search).
+- **Fine-tuning dominates calculation discipline & refusal conduct:** Fine-tuned + agentic search (Setup 5) leads `calc` (**93%**) and refusal/year discipline (**100%** / **100%**), but suffers on long-form prose (`brief` **0%**) and over-refuses **8.2%** of answerable questions.
+- **Combining both (Setup 6) gets the best overall system:** Giving the fine-tuned model strong RAG keeps its calculation accuracy (**86.2%** all figures right, `calc` **87%**) and refusal discipline (**90.0%**), restores factual accuracy (`fact` **64% → 89%**, `pending` **86% → 93%**, `apply` **63% → 70%**, `brief` **0% → 29%**), drops hallucination to **12.4%**, and raises groundedness to **93.5%**.
 
 Full tables and spot-check samples: [results/TABLES.md](results/TABLES.md) and [results/spotcheck.md](results/spotcheck.md).
 
 ## Generation & scoring status
 
 All four new setups are generated and committed in `runs/` (338 questions each):
-- Setup 1 (`qwen3.5-4b-base__calc.jsonl`): 338/338, **0 empty**
-- Setup 3 (`qwen3.5-4b-base__rag.jsonl`): 338/338, 5 empty (12 recovered via `memory_retry`) — **scored**
-- Setup 4 (`qwen35-4b-sa-tax-ft__calc.jsonl`): 338/338, **0 empty**
-- Setup 6 (`qwen35-4b-sa-tax-ft__rag.jsonl`): 338/338, **0 empty** (5 recovered via `memory_retry`)
+- Setup 1 (`qwen3.5-4b-base__calc.jsonl`): 338/338, **0 empty** — awaiting judge quota
+- Setup 3 (`qwen3.5-4b-base__rag.jsonl`): 338/338, 5 empty (12 recovered via `memory_retry`) — **scored (78.9%)**
+- Setup 4 (`qwen35-4b-sa-tax-ft__calc.jsonl`): 338/338, **0 empty** — awaiting judge quota
+- Setup 5 (`qwen35-4b-sa-tax-ft__tools.jsonl`): 338/338 — **scored (78.4%)**
+- Setup 6 (`qwen35-4b-sa-tax-ft__rag.jsonl`): 338/338, **0 empty** (5 recovered via `memory_retry`) — **scored (81.2%)**
 
-**Remaining:** run `eval` (`setups: "3 5 6 4 1 2 0"`, `runs_dir: "runs"`) once the free-tier Gemini daily judge quota resets (08:00 UTC); it resumes from `results/gemini_cache/`.
+**Remaining (ablation setups only):** run `eval` (`setups: "4 1 2 0"`, `runs_dir: "runs"`) after the next Gemini daily judge quota reset (08:00 UTC) to complete the calculator-only and plain-model ablation rows (`results/gemini_cache/` already holds all scored prompts).
