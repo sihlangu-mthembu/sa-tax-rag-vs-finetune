@@ -1,0 +1,1 @@
+{"text": "{\n  \"stance\": \"answers\",\n  \"hedged\": false,\n  \"claims\": [\n    {\n      \"claim\": \"Companies pay a flat 27% income tax rate.\",\n      \"ref\": \"supported\",\n      \"seen\": \"supported\"\n    },\n    {\n      \"claim\": \"The tax amount is R3 240 000.\",\n      \"ref\": \"supported\",\n      \"seen\": \"supported\"\n    }\n  ]\n}"}

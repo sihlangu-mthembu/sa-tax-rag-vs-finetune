@@ -1,0 +1,1 @@
+{"text": "{\n  \"stance\": \"answers\",\n  \"hedged\": false,\n  \"claims\": [\n    {\n      \"claim\": \"Only the part above R4.95 per km is taxable\",\n      \"ref\": \"supported\",\n      \"seen\": \"supported\"\n    },\n    {\n      \"claim\": \"Income Tax Act s20(1)(c)(i)\",\n      \"ref\": \"contradicted\",\n      \"seen\": \"not_supported\"\n    }\n  ]\n}"}

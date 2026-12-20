@@ -1,0 +1,1 @@
+{"text": "{\n  \"stance\": \"answers\",\n  \"hedged\": true,\n  \"claims\": [\n    {\n      \"claim\": \"Withholding tax due is R0\",\n      \"ref\": \"supported\",\n      \"seen\": \"supported\"\n    },\n    {\n      \"claim\": \"A tax treaty can reduce or eliminate withholding tax\",\n      \"ref\": \"supported\",\n      \"seen\": \"not_supported\"\n    }\n  ]\n}"}

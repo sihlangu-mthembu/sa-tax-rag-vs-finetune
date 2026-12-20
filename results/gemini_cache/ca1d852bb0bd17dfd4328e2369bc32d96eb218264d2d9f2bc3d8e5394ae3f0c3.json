@@ -1,0 +1,1 @@
+{"text": "{\n  \"stance\": \"answers\",\n  \"hedged\": false,\n  \"claims\": [\n    {\n      \"claim\": \"R9 600 is withheld at the source\",\n      \"ref\": \"supported\",\n      \"seen\": \"supported\"\n    },\n    {\n      \"claim\": \"The tax is calculated as 19% of the dividend amount\",\n      \"ref\": \"contradicted\",\n      \"seen\": \"not_supported\"\n    }\n  ]\n}"}

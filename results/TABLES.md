@@ -7,30 +7,34 @@ Percentages over the 338 frozen test questions unless stated. Brackets: 95% boot
 | # | Setup | Overall | All key figures right | Written answers | Cites a right section |
 |---|---|---|---|---|---|
 | 3 | Base + strong RAG + calculator | **78.9%** [74.7%, 83.0%] | 76.4% | 81.8% | 53.0% |
-| 5 | Fine-tuned + agentic search + calculator (published) | **78.4%** [74.3%, 82.4%] | 85.6% | 66.1% | 55.8% |
-| 6 | Fine-tuned + strong RAG + calculator | **81.2%** [77.5%, 84.8%] | 86.2% | 72.7% | 58.1% |
+| 4 | Fine-tuned + calculator | **63.8%** [58.9%, 68.6%] | 78.5% | 42.3% | 21.9% |
+| 5 | Fine-tuned + agentic search + calculator (published) | **78.4%** [74.4%, 82.4%] | 85.6% | 66.1% | 55.8% |
+| 6 | Fine-tuned + strong RAG + calculator | **81.2%** [77.4%, 84.8%] | 86.2% | 72.7% | 58.1% |
 
 ## Hallucination, refusals and guessing
 
 | # | Setup | Hallucination (answers with a contradicted claim) | Groundedness (claims supported by what it was given) | Correct refusals (10 questions) | Over-refusal (317 answerable questions) | Confidently wrong (317 answerable) | Flags uncertainty (11 questions) | Contradicted claims per 100 answers |
 |---|---|---|---|---|---|---|---|---|
-| 3 | Base + strong RAG + calculator | 15.4% [11.5%, 19.2%] | 92.5% [91.1%, 93.8%] | 60.0% [30.0%, 90.0%] | 0.6% [0.0%, 1.6%] | 9.1% [6.0%, 12.3%] | 100.0% [100.0%, 100.0%] | 20.1 |
-| 5 | Fine-tuned + agentic search + calculator (published) | 16.0% [12.1%, 20.1%] | 85.8% [83.5%, 87.9%] | 90.0% [70.0%, 100.0%] | 8.2% [5.4%, 11.4%] | 10.4% [7.3%, 13.9%] | 90.9% [72.7%, 100.0%] | 20.7 |
-| 6 | Fine-tuned + strong RAG + calculator | 12.4% [8.9%, 16.0%] | 93.5% [91.9%, 95.0%] | 90.0% [70.0%, 100.0%] | 2.2% [0.6%, 3.8%] | 7.9% [5.0%, 11.0%] | 90.9% [72.7%, 100.0%] | 16.9 |
+| 3 | Base + strong RAG + calculator | 15.4% [11.5%, 19.2%] | 92.5% [91.2%, 93.8%] | 60.0% [30.0%, 90.0%] | 0.6% [0.0%, 1.6%] | 9.1% [6.0%, 12.3%] | 100.0% [100.0%, 100.0%] | 20.1 |
+| 4 | Fine-tuned + calculator | 52.4% [47.0%, 57.7%] | n/a | 90.0% [70.0%, 100.0%] | 7.6% [4.7%, 10.7%] | 21.1% [16.7%, 25.6%] | 81.8% [54.5%, 100.0%] | 77.8 |
+| 5 | Fine-tuned + agentic search + calculator (published) | 16.0% [12.1%, 19.8%] | 85.8% [83.5%, 87.9%] | 90.0% [70.0%, 100.0%] | 8.2% [5.4%, 11.4%] | 10.4% [7.3%, 13.9%] | 90.9% [72.7%, 100.0%] | 20.7 |
+| 6 | Fine-tuned + strong RAG + calculator | 12.4% [9.2%, 16.0%] | 93.5% [91.9%, 95.0%] | 90.0% [70.0%, 100.0%] | 2.2% [0.6%, 3.8%] | 7.9% [5.0%, 11.0%] | 90.9% [72.7%, 100.0%] | 16.9 |
 
 ## Paired comparisons of overall correctness (fixed in DESIGN.md)
 
 | Comparison | A | B | A minus B | 95% interval |
 |---|---|---|---|---|
-| Main: strong RAG (base) vs fine-tuned as published → **RAG matches fine-tuning** | 3 | 5 | +0.5 pts | [-5.1, +6.0] |
-| Fine-tuning on top of strong RAG | 6 | 3 | +2.3 pts | [-2.4, +7.3] |
+| Main: strong RAG (base) vs fine-tuned as published → **RAG matches fine-tuning** | 3 | 5 | +0.5 pts | [-5.2, +6.2] |
+| Fine-tuning on top of strong RAG | 6 | 3 | +2.3 pts | [-2.6, +7.2] |
 | Strong RAG for the fine-tuned model | 6 | 5 | +2.8 pts | [-1.3, +7.0] |
+| What agentic search adds, fine-tuned model | 5 | 4 | +14.6 pts | [+9.9, +19.4] |
 
 ## By question type (overall score)
 
 | # | apply | brief | calc | fact | pending | refuse | uncertain | year |
 |---|---|---|---|---|---|---|---|---|
 | 3 | 82% | 79% | 73% | 91% | 86% | 80% | 95% | 75% |
+| 4 | 34% | 7% | 94% | 23% | 64% | 100% | 68% | 38% |
 | 5 | 63% | 0% | 93% | 64% | 86% | 100% | 77% | 100% |
 | 6 | 70% | 29% | 87% | 89% | 93% | 90% | 86% | 88% |
 
